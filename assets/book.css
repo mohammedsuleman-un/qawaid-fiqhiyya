@@ -1,7 +1,7 @@
 :root{
   --bg:#f3f6f5; --surface:#ffffff; --surface2:#eaf0ee; --ink:#1b2422; --muted:#5b6965; --line:#d6e0dd;
   --accent:#1e5b4f; --head-bg:#fbe3ea; --head-ink:#6d1a2c; --head-line:#800020;
-  --ayah:#1b6e2a; --hadith:#7a4a1c; --sharh:#4a5d73;
+  --ayah:#1b6e2a; --hadith:#7a4a1c; --sharh:#4a5d73; --mt:#5b2a86;
   --g-bg:#cdeccf; --g-ink:#14532d; --b-bg:#cfe3f7; --b-ink:#0b3d6e; --y-bg:#fff3b0; --y-ink:inherit;
   --display:"Amiri","Traditional Arabic",serif; --body:"IBM Plex Sans Arabic","Segoe UI","Tahoma",sans-serif;
 }
@@ -9,14 +9,14 @@
   color-scheme:dark;
   --bg:#0f1614; --surface:#16211e; --surface2:#1c2a27; --ink:#e4ebe8; --muted:#9aaba6; --line:#2a3a36;
   --accent:#6cbca6; --head-bg:#3a1f27; --head-ink:#f3c4d1; --head-line:#c4546f;
-  --ayah:#8fd6a0; --hadith:#e2b98a; --sharh:#a9bcd2;
+  --ayah:#8fd6a0; --hadith:#e2b98a; --sharh:#a9bcd2; --mt:#cfaef5;
   --g-bg:#1f4a2c; --g-ink:#c9f0d2; --b-bg:#1d3a57; --b-ink:#cfe3f7; --y-bg:#4a4318; --y-ink:#f5ecc0;
 }}
 :root[data-theme="dark"]{
   color-scheme:dark;
   --bg:#0f1614; --surface:#16211e; --surface2:#1c2a27; --ink:#e4ebe8; --muted:#9aaba6; --line:#2a3a36;
   --accent:#6cbca6; --head-bg:#3a1f27; --head-ink:#f3c4d1; --head-line:#c4546f;
-  --ayah:#8fd6a0; --hadith:#e2b98a; --sharh:#a9bcd2;
+  --ayah:#8fd6a0; --hadith:#e2b98a; --sharh:#a9bcd2; --mt:#cfaef5;
   --g-bg:#1f4a2c; --g-ink:#c9f0d2; --b-bg:#1d3a57; --b-ink:#cfe3f7; --y-bg:#4a4318; --y-ink:#f5ecc0;
 }
 *{box-sizing:border-box}
@@ -48,6 +48,7 @@ main{min-width:0}
 .pg::before,.pg::after{content:"";flex:1;border-top:1px dashed var(--line)}
 .pg span{border:1px solid var(--line);border-radius:99px;padding:0 10px}
 .ayah{color:var(--ayah);font-weight:700;font-size:1.08em}
+.mt{color:var(--mt);font-weight:700}
 .hadith{color:var(--hadith);font-weight:700}
 .sharh,.sharh p{color:var(--sharh);font-style:italic;font-size:.93em}
 .sharh{margin:4px 0 10px;padding-inline-start:12px;border-inline-start:3px solid var(--line)}
