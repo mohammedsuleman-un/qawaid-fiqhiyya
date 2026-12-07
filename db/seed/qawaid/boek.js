@@ -17,7 +17,7 @@ export default {
    "kind": "heading",
    "page": 1,
    "anchor": "h1",
-   "html": "القواعد الفقهية:"
+   "html": "القواعد الفقهية"
   },
   {
    "kind": "raw",
@@ -119,7 +119,7 @@ export default {
    "kind": "heading",
    "page": 3,
    "anchor": "h2",
-   "html": "<span class=\"n\">١</span> [المقاصد والإعتقادات معتبرة في التصرفات والعبارات كما هي معتبرة في التقربات والعبادات]"
+   "html": "<span class=\"n\">١</span> المقاصد والإعتقادات معتبرة في التصرفات والعبارات كما هي معتبرة في التقربات والعبادات"
   },
   {
    "kind": "raw",
@@ -149,7 +149,7 @@ export default {
    "kind": "heading",
    "page": 3,
    "anchor": "h3",
-   "html": "<span class=\"n\">٢</span> العبرة في العقود بالمقاصد والمعاني لا الألفاظ والمباني:"
+   "html": "<span class=\"n\">٢</span> العبرة في العقود بالمقاصد والمعاني لا الألفاظ والمباني"
   },
   {
    "kind": "raw",
@@ -191,7 +191,7 @@ export default {
    "kind": "heading",
    "page": 4,
    "anchor": "h4",
-   "html": "<span class=\"n\">٣</span> لا ينسب إلى ساكت قول، والسكوت في معرض الحاجة هو بيان."
+   "html": "<span class=\"n\">٣</span> لا ينسب إلى ساكت قول، والسكوت في معرض الحاجة هو بيان"
   },
   {
    "kind": "raw",
@@ -245,7 +245,7 @@ export default {
    "kind": "heading",
    "page": 5,
    "anchor": "h5",
-   "html": "<span class=\"n\">٤</span> لا عبرة للدلالة في مقابلة التصريح."
+   "html": "<span class=\"n\">٤</span> لا عبرة للدلالة في مقابلة التصريح"
   },
   {
    "kind": "raw",
@@ -299,7 +299,7 @@ export default {
    "kind": "heading",
    "page": 6,
    "anchor": "h6",
-   "html": "<span class=\"n\">٥</span> ذكر بعض ما لا يتجزأ كذكره كله:"
+   "html": "<span class=\"n\">٥</span> ذكر بعض ما لا يتجزأ كذكره كله"
   },
   {
    "kind": "raw",
@@ -341,13 +341,19 @@ export default {
    "kind": "heading",
    "page": 6,
    "anchor": "h7",
-   "html": "<span class=\"n\">٦</span> اليقين لا يزول بالشك. (أي حكمه)."
+   "html": "<span class=\"n\">٦</span> اليقين لا يزول بالشك"
   },
   {
    "kind": "raw",
    "page": 6,
    "anchor": null,
    "html": "<div class=\"qs qs-meta\">ص ٦–٧</div>"
+  },
+  {
+   "kind": "side",
+   "page": 6,
+   "anchor": null,
+   "html": "(أي حكمه)"
   },
   {
    "kind": "raw",
@@ -395,13 +401,19 @@ export default {
    "kind": "heading",
    "page": 7,
    "anchor": "h8",
-   "html": "<span class=\"n\">٧</span> الأصل براءة الذمة: (متولدة من القاعدة الأولى)."
+   "html": "<span class=\"n\">٧</span> الأصل براءة الذمة"
   },
   {
    "kind": "raw",
    "page": 7,
    "anchor": null,
    "html": "<div class=\"qs qs-meta\">ص ٧</div>"
+  },
+  {
+   "kind": "side",
+   "page": 7,
+   "anchor": null,
+   "html": "(متولدة من القاعدة الأولى)"
   },
   {
    "kind": "raw",
@@ -431,7 +443,7 @@ export default {
    "kind": "heading",
    "page": 7,
    "anchor": "h9",
-   "html": "<span class=\"n\">٨</span> الأصل بقاء ما كان على ما كان."
+   "html": "<span class=\"n\">٨</span> الأصل بقاء ما كان على ما كان"
   },
   {
    "kind": "raw",
@@ -485,7 +497,7 @@ export default {
    "kind": "heading",
    "page": 8,
    "anchor": "h10",
-   "html": "<span class=\"n\">٩</span> الأصل إضافة الحادث إلى أقرب أوقاته."
+   "html": "<span class=\"n\">٩</span> الأصل إضافة الحادث إلى أقرب أوقاته"
   },
   {
    "kind": "raw",
@@ -515,7 +527,7 @@ export default {
    "kind": "heading",
    "page": 8,
    "anchor": "h11",
-   "html": "<span class=\"n\">١٠</span> إذا ضاق الأمر إتسع وإذا اتسع ضاق."
+   "html": "<span class=\"n\">١٠</span> إذا ضاق الأمر إتسع وإذا اتسع ضاق"
   },
   {
    "kind": "raw",
@@ -563,7 +575,7 @@ export default {
    "kind": "heading",
    "page": 9,
    "anchor": "h12",
-   "html": "<span class=\"n\">١١</span> المشقة تجلب التيسير:"
+   "html": "<span class=\"n\">١١</span> المشقة تجلب التيسير"
   },
   {
    "kind": "raw",
@@ -599,7 +611,7 @@ export default {
    "kind": "heading",
    "page": 9,
    "anchor": "h13",
-   "html": "<span class=\"n\">١٢</span> الضرورات تبيح المحظورات:"
+   "html": "<span class=\"n\">١٢</span> الضرورات تبيح المحظورات"
   },
   {
    "kind": "raw",
@@ -659,7 +671,7 @@ export default {
    "kind": "heading",
    "page": 10,
    "anchor": "h14",
-   "html": "<span class=\"n\">١٣</span> الضرورات تقدر بقدرها."
+   "html": "<span class=\"n\">١٣</span> الضرورات تقدر بقدرها"
   },
   {
    "kind": "raw",
@@ -701,7 +713,7 @@ export default {
    "kind": "heading",
    "page": 11,
    "anchor": "h15",
-   "html": "<span class=\"n\">١٤</span> الحاجة تنزل منزلة الضرورة عامة أو خاصة."
+   "html": "<span class=\"n\">١٤</span> الحاجة تنزل منزلة الضرورة عامة أو خاصة"
   },
   {
    "kind": "raw",
@@ -725,7 +737,7 @@ export default {
    "kind": "heading",
    "page": 11,
    "anchor": "h16",
-   "html": "<span class=\"n\">١٥</span> ما حرم سدا للذريعة أبيح للمصلحة الراجحة والحاجة."
+   "html": "<span class=\"n\">١٥</span> ما حرم سدا للذريعة أبيح للمصلحة الراجحة والحاجة"
   },
   {
    "kind": "raw",
@@ -773,7 +785,7 @@ export default {
    "kind": "heading",
    "page": 12,
    "anchor": "h17",
-   "html": "<span class=\"n\">١٦</span> الاضطرار لا يبطل حق الغير."
+   "html": "<span class=\"n\">١٦</span> الاضطرار لا يبطل حق الغير"
   },
   {
    "kind": "raw",
@@ -809,7 +821,7 @@ export default {
    "kind": "heading",
    "page": 12,
    "anchor": "h18",
-   "html": "<span class=\"n\">١٧</span> ما حرم أخذه حرم إعطاؤه."
+   "html": "<span class=\"n\">١٧</span> ما حرم أخذه حرم إعطاؤه"
   },
   {
    "kind": "raw",
@@ -845,13 +857,19 @@ export default {
    "kind": "heading",
    "page": 13,
    "anchor": "h19",
-   "html": "<span class=\"n\">١٨</span> الضرر يزال. (قاعدة كلية كبرى)"
+   "html": "<span class=\"n\">١٨</span> الضرر يزال"
   },
   {
    "kind": "raw",
    "page": 13,
    "anchor": null,
    "html": "<div class=\"qs qs-meta\">ص ١٣</div>"
+  },
+  {
+   "kind": "side",
+   "page": 13,
+   "anchor": null,
+   "html": "(قاعدة كلية كبرى)"
   },
   {
    "kind": "raw",
@@ -881,7 +899,7 @@ export default {
    "kind": "heading",
    "page": 13,
    "anchor": "h20",
-   "html": "<span class=\"n\">٢٠</span> الضرر يدفع بقدر الإمكان."
+   "html": "<span class=\"n\">٢٠</span> الضرر يدفع بقدر الإمكان"
   },
   {
    "kind": "raw",
@@ -911,7 +929,7 @@ export default {
    "kind": "heading",
    "page": 14,
    "anchor": "h21",
-   "html": "<span class=\"n\">٢١</span> يتحمل الضرر الخاص لدفع الضرر العام."
+   "html": "<span class=\"n\">٢١</span> يتحمل الضرر الخاص لدفع الضرر العام"
   },
   {
    "kind": "raw",
@@ -953,7 +971,7 @@ export default {
    "kind": "heading",
    "page": 15,
    "anchor": "h22",
-   "html": "<span class=\"n\">٢٢</span> الضرر الأشد يزال بالضرر الأخف."
+   "html": "<span class=\"n\">٢٢</span> الضرر الأشد يزال بالضرر الأخف"
   },
   {
    "kind": "raw",
@@ -1001,7 +1019,7 @@ export default {
    "kind": "heading",
    "page": 15,
    "anchor": "h23",
-   "html": "<span class=\"n\">١٩</span> الضرر لا يزال بمثله."
+   "html": "<span class=\"n\">١٩</span> الضرر لا يزال بمثله"
   },
   {
    "kind": "raw",
@@ -1037,7 +1055,7 @@ export default {
    "kind": "heading",
    "page": 16,
    "anchor": "h24",
-   "html": "<span class=\"n\">٢٣</span> درأ المفاسد أولى من جلب المصالح."
+   "html": "<span class=\"n\">٢٣</span> درأ المفاسد أولى من جلب المصالح"
   },
   {
    "kind": "raw",
@@ -1085,7 +1103,7 @@ export default {
    "kind": "heading",
    "page": 17,
    "anchor": "h25",
-   "html": "<span class=\"n\">٢٤</span> لا ينكر تغير الأحكام بتغير الأزمان والمكان."
+   "html": "<span class=\"n\">٢٤</span> لا ينكر تغير الأحكام بتغير الأزمان والمكان"
   },
   {
    "kind": "raw",
@@ -1121,7 +1139,7 @@ export default {
    "kind": "heading",
    "page": 17,
    "anchor": "h26",
-   "html": "<span class=\"n\">٢٥</span> العادة محكمة:"
+   "html": "<span class=\"n\">٢٥</span> العادة محكمة"
   },
   {
    "kind": "raw",
@@ -1175,7 +1193,7 @@ export default {
    "kind": "heading",
    "page": 18,
    "anchor": "h27",
-   "html": "<span class=\"n\">٢٦</span> الممتنع عادة كالممتنع حقيقة."
+   "html": "<span class=\"n\">٢٦</span> الممتنع عادة كالممتنع حقيقة"
   },
   {
    "kind": "raw",
@@ -1211,7 +1229,7 @@ export default {
    "kind": "heading",
    "page": 19,
    "anchor": "h28",
-   "html": "<span class=\"n\">٢٧</span> العبرة للغالب الشائع لا النادر:"
+   "html": "<span class=\"n\">٢٧</span> العبرة للغالب الشائع لا النادر"
   },
   {
    "kind": "raw",
@@ -1247,7 +1265,7 @@ export default {
    "kind": "heading",
    "page": 19,
    "anchor": "h29",
-   "html": "<span class=\"n\">٢٨</span> التابع تابع:"
+   "html": "<span class=\"n\">٢٨</span> التابع تابع"
   },
   {
    "kind": "raw",
@@ -1283,7 +1301,7 @@ export default {
    "kind": "heading",
    "page": 20,
    "anchor": "h30",
-   "html": "<span class=\"n\">٢٩</span> البينة على المدعي واليمين على من أنكر."
+   "html": "<span class=\"n\">٢٩</span> البينة على المدعي واليمين على من أنكر"
   },
   {
    "kind": "raw",
@@ -1337,7 +1355,7 @@ export default {
    "kind": "heading",
    "page": 21,
    "anchor": "h31",
-   "html": "<span class=\"n\">٣٠</span> الخراج بالضمان:"
+   "html": "<span class=\"n\">٣٠</span> الخراج بالضمان"
   },
   {
    "kind": "raw",
@@ -1385,13 +1403,19 @@ export default {
    "kind": "heading",
    "page": 22,
    "anchor": "h32",
-   "html": "<span class=\"n\">٣١</span> الأجر والضمان لا يجتمعان: (الأحناف)."
+   "html": "<span class=\"n\">٣١</span> الأجر والضمان لا يجتمعان"
   },
   {
    "kind": "raw",
    "page": 22,
    "anchor": null,
    "html": "<div class=\"qs qs-meta\">ص ٢٢</div>"
+  },
+  {
+   "kind": "side",
+   "page": 22,
+   "anchor": null,
+   "html": "(الأحناف)"
   },
   {
    "kind": "raw",
@@ -1421,13 +1445,19 @@ export default {
    "kind": "heading",
    "page": 22,
    "anchor": "h33",
-   "html": "<span class=\"n\">٣٢</span> الجواز الشرعي <span class=\"side\">(المطلق)</span> ينافي الضمان:"
+   "html": "<span class=\"n\">٣٢</span> الجواز الشرعي ينافي الضمان"
   },
   {
    "kind": "raw",
    "page": 22,
    "anchor": null,
    "html": "<div class=\"qs qs-meta\">ص ٢٢–٢٣</div>"
+  },
+  {
+   "kind": "side",
+   "page": 22,
+   "anchor": null,
+   "html": "(المطلق)"
   },
   {
    "kind": "raw",
@@ -1457,7 +1487,7 @@ export default {
    "kind": "heading",
    "page": 23,
    "anchor": "h34",
-   "html": "الأجر والضمان لا يجتمعان."
+   "html": "الأجر والضمان لا يجتمعان"
   },
   {
    "kind": "raw",
@@ -1523,7 +1553,7 @@ export default {
    "kind": "heading",
    "page": 24,
    "anchor": "h35",
-   "html": "<span class=\"n\">٣٣</span> إذا اجتمع المباشر والمتسبب يضاف الحكم إلى المباشر."
+   "html": "<span class=\"n\">٣٣</span> إذا اجتمع المباشر والمتسبب يضاف الحكم إلى المباشر"
   },
   {
    "kind": "raw",
@@ -1571,13 +1601,19 @@ export default {
    "kind": "heading",
    "page": 25,
    "anchor": "h36",
-   "html": "<span class=\"n\">٣٤</span> المتسبب لا يضمن إلا بالتعمد (بالتعدي)."
+   "html": "<span class=\"n\">٣٤</span> المتسبب لا يضمن إلا بالتعمد"
   },
   {
    "kind": "raw",
    "page": 25,
    "anchor": null,
    "html": "<div class=\"qs qs-meta\">ص ٢٥–٢٦</div>"
+  },
+  {
+   "kind": "side",
+   "page": 25,
+   "anchor": null,
+   "html": "(بالتعدي)"
   },
   {
    "kind": "raw",
@@ -1613,13 +1649,19 @@ export default {
    "kind": "heading",
    "page": 26,
    "anchor": "h37",
-   "html": "<span class=\"n\">٣٥</span> تبدل سبب الملك قائم مقام تبدل الذات (والحكم)"
+   "html": "<span class=\"n\">٣٥</span> تبدل سبب الملك قائم مقام تبدل الذات"
   },
   {
    "kind": "raw",
    "page": 26,
    "anchor": null,
    "html": "<div class=\"qs qs-meta\">ص ٢٦</div>"
+  },
+  {
+   "kind": "side",
+   "page": 26,
+   "anchor": null,
+   "html": "(والحكم)"
   },
   {
    "kind": "raw",
@@ -1697,7 +1739,7 @@ export default {
    "kind": "heading",
    "page": 27,
    "anchor": "h39",
-   "html": "<span class=\"n\">٣٧</span> من سعى في نقض ما تم من جهته فسعيه مردود عليه."
+   "html": "<span class=\"n\">٣٧</span> من سعى في نقض ما تم من جهته فسعيه مردود عليه"
   },
   {
    "kind": "raw",
@@ -1739,13 +1781,19 @@ export default {
    "kind": "heading",
    "page": 28,
    "anchor": "h40",
-   "html": "<span class=\"n\">٣٨</span> إذا اجتمع الحلال (المباح) والحرام، غُلّب الحرام."
+   "html": "<span class=\"n\">٣٨</span> إذا اجتمع الحلال والحرام، غُلّب الحرام"
   },
   {
    "kind": "raw",
    "page": 28,
    "anchor": null,
    "html": "<div class=\"qs qs-meta\">ص ٢٨–٢٩</div>"
+  },
+  {
+   "kind": "side",
+   "page": 28,
+   "anchor": null,
+   "html": "(المباح)"
   },
   {
    "kind": "raw",
@@ -1799,7 +1847,7 @@ export default {
    "kind": "heading",
    "page": 29,
    "anchor": "h41",
-   "html": "<span class=\"n\">٣٩</span> الأصل في الأبضاع التحريم:"
+   "html": "<span class=\"n\">٣٩</span> الأصل في الأبضاع التحريم"
   },
   {
    "kind": "raw",
@@ -1853,7 +1901,7 @@ export default {
    "kind": "heading",
    "page": 30,
    "anchor": "h42",
-   "html": "<span class=\"n\">٤٠</span> الأصل في الأشياء الإباحة:"
+   "html": "<span class=\"n\">٤٠</span> الأصل في الأشياء الإباحة"
   },
   {
    "kind": "raw",
@@ -1895,7 +1943,7 @@ export default {
    "kind": "heading",
    "page": 31,
    "anchor": "h43",
-   "html": "<span class=\"n\">٤١</span> الخروج من الخلاف مستحب:"
+   "html": "<span class=\"n\">٤١</span> الخروج من الخلاف مستحب"
   },
   {
    "kind": "raw",
@@ -1943,7 +1991,7 @@ export default {
    "kind": "heading",
    "page": 32,
    "anchor": "h44",
-   "html": "<span class=\"n\">٤٢</span> الميسور لا يسقط بالمعسور."
+   "html": "<span class=\"n\">٤٢</span> الميسور لا يسقط بالمعسور"
   },
   {
    "kind": "raw",
@@ -1991,13 +2039,19 @@ export default {
    "kind": "heading",
    "page": 33,
    "anchor": "h45",
-   "html": "<span class=\"n\">٤٣</span> الأصل في المضار التحريم: <span class=\"side\">(والأصل في المنافع الإباحة)</span>"
+   "html": "<span class=\"n\">٤٣</span> الأصل في المضار التحريم"
   },
   {
    "kind": "raw",
    "page": 33,
    "anchor": null,
    "html": "<div class=\"qs qs-meta\">ص ٣٣–٣٤</div>"
+  },
+  {
+   "kind": "side",
+   "page": 33,
+   "anchor": null,
+   "html": "(والأصل في المنافع الإباحة)"
   },
   {
    "kind": "raw",
@@ -2051,7 +2105,7 @@ export default {
    "kind": "heading",
    "page": 34,
    "anchor": "h46",
-   "html": "<span class=\"n\">٤٤</span> الإيثار في القُرَب مكروه وفي غيرها محبوب."
+   "html": "<span class=\"n\">٤٤</span> الإيثار في القُرَب مكروه وفي غيرها محبوب"
   },
   {
    "kind": "raw",
@@ -2105,7 +2159,7 @@ export default {
    "kind": "heading",
    "page": 35,
    "anchor": "h47",
-   "html": "<span class=\"n\">٤٥</span> إذا اجتمع أمران من جنس واحد ولم يختلف مقصودهما دخل أحدهما في الآخر."
+   "html": "<span class=\"n\">٤٥</span> إذا اجتمع أمران من جنس واحد ولم يختلف مقصودهما دخل أحدهما في الآخر"
   },
   {
    "kind": "raw",
@@ -2153,13 +2207,19 @@ export default {
    "kind": "heading",
    "page": 36,
    "anchor": "h48",
-   "html": "<span class=\"n\">٤٦</span> يغتفر في البقاء ما لا يغتفر في الإبتداء. <span class=\"side\">(البقاء أسهل من الإبتداء)</span>"
+   "html": "<span class=\"n\">٤٦</span> يغتفر في البقاء ما لا يغتفر في الإبتداء"
   },
   {
    "kind": "raw",
    "page": 36,
    "anchor": null,
    "html": "<div class=\"qs qs-meta\">ص ٣٦–٣٨</div>"
+  },
+  {
+   "kind": "side",
+   "page": 36,
+   "anchor": null,
+   "html": "(البقاء أسهل من الإبتداء)"
   },
   {
    "kind": "raw",
@@ -2207,13 +2267,19 @@ export default {
    "kind": "heading",
    "page": 38,
    "anchor": "h49",
-   "html": "<span class=\"n\">٤٧</span> المواعيد بصورة التعاليق تكون لازمة. <span class=\"side\">(هي قاعدة في الوعود)</span>"
+   "html": "<span class=\"n\">٤٧</span> المواعيد بصورة التعاليق تكون لازمة"
   },
   {
    "kind": "raw",
    "page": 38,
    "anchor": null,
    "html": "<div class=\"qs qs-meta\">ص ٣٨</div>"
+  },
+  {
+   "kind": "side",
+   "page": 38,
+   "anchor": null,
+   "html": "(هي قاعدة في الوعود)"
   },
   {
    "kind": "raw",
@@ -2243,7 +2309,7 @@ export default {
    "kind": "heading",
    "page": 38,
    "anchor": "h50",
-   "html": "<span class=\"n\">٤٨</span> المعلق بالشرط يجب ثبوته عند ثبوت الشرط:"
+   "html": "<span class=\"n\">٤٨</span> المعلق بالشرط يجب ثبوته عند ثبوت الشرط"
   },
   {
    "kind": "raw",
@@ -2309,7 +2375,7 @@ export default {
    "kind": "heading",
    "page": 39,
    "anchor": "h51",
-   "html": "<span class=\"n\">٤٩</span> الوصف في الحاضر لغو، <span class=\"side\">وفي الغائب معتبر.</span>"
+   "html": "<span class=\"n\">٤٩</span> الوصف في الحاضر لغو، وفي الغائب معتبر"
   },
   {
    "kind": "raw",
@@ -2351,13 +2417,19 @@ export default {
    "kind": "heading",
    "page": 40,
    "anchor": "h52",
-   "html": "<span class=\"n\">٥٠</span> الأكثر حكم الكل <span class=\"side\">(في الأمور المحرمة لغيرها لا لذاتها)</span>."
+   "html": "<span class=\"n\">٥٠</span> الأكثر حكم الكل"
   },
   {
    "kind": "raw",
    "page": 40,
    "anchor": null,
    "html": "<div class=\"qs qs-meta\">ص ٤٠–٤١</div>"
+  },
+  {
+   "kind": "side",
+   "page": 40,
+   "anchor": null,
+   "html": "(في الأمور المحرمة لغيرها لا لذاتها)"
   },
   {
    "kind": "raw",
@@ -2399,13 +2471,19 @@ export default {
    "kind": "heading",
    "page": 41,
    "anchor": "h53",
-   "html": "<span class=\"n\">٥١</span> المجهول في الشريعة كالمعدوم والمعجوز عنه. <span class=\"side\">(لها علاقة برفع الحرج)</span>"
+   "html": "<span class=\"n\">٥١</span> المجهول في الشريعة كالمعدوم والمعجوز عنه"
   },
   {
    "kind": "raw",
    "page": 41,
    "anchor": null,
    "html": "<div class=\"qs qs-meta\">ص ٤١–٤٢</div>"
+  },
+  {
+   "kind": "side",
+   "page": 41,
+   "anchor": null,
+   "html": "(لها علاقة برفع الحرج)"
   },
   {
    "kind": "raw",
@@ -2495,7 +2573,7 @@ export default {
    "kind": "heading",
    "page": 43,
    "anchor": "h55",
-   "html": "<span class=\"n\">٥٣</span> الشروط في باب المأمورات لا تسقط بالجهل والنسيان وفي باب التروك تسقط بهما."
+   "html": "<span class=\"n\">٥٣</span> الشروط في باب المأمورات لا تسقط بالجهل والنسيان وفي باب التروك تسقط بهما"
   },
   {
    "kind": "raw",
@@ -2543,7 +2621,7 @@ export default {
    "kind": "heading",
    "page": 44,
    "anchor": "h56",
-   "html": "<span class=\"n\">٥٣</span> الشروط في باب المأمورات لا تسقط بالجهل والنسيان وفي باب التروك تسقط بهما."
+   "html": "<span class=\"n\">٥٣</span> الشروط في باب المأمورات لا تسقط بالجهل والنسيان وفي باب التروك تسقط بهما"
   },
   {
    "kind": "raw",
@@ -2609,7 +2687,7 @@ export default {
    "kind": "heading",
    "page": 46,
    "anchor": "h57",
-   "html": "<span class=\"n\">٥٤</span> لا واجب مع العجز ولا محرم مع الضرورة."
+   "html": "<span class=\"n\">٥٤</span> لا واجب مع العجز ولا محرم مع الضرورة"
   },
   {
    "kind": "raw",
@@ -2663,7 +2741,7 @@ export default {
    "kind": "heading",
    "page": 47,
    "anchor": "h58",
-   "html": "<span class=\"n\">٥٥</span> من أتلف شيئا لينتفع به ضمنه، ومن أتلفه ليدفع ضرره عنه لم يضمنه."
+   "html": "<span class=\"n\">٥٥</span> من أتلف شيئا لينتفع به ضمنه، ومن أتلفه ليدفع ضرره عنه لم يضمنه"
   },
   {
    "kind": "raw",
@@ -2705,7 +2783,7 @@ export default {
    "kind": "heading",
    "page": 48,
    "anchor": "h59",
-   "html": "<span class=\"n\">٥٦</span> لا يضمن الأمين تلف العين إلا بالتعدي والتفريط."
+   "html": "<span class=\"n\">٥٦</span> لا يضمن الأمين تلف العين إلا بالتعدي والتفريط"
   },
   {
    "kind": "raw",
@@ -2747,7 +2825,7 @@ export default {
    "kind": "heading",
    "page": 49,
    "anchor": "h60",
-   "html": "<span class=\"n\">٥٧</span> الأصل في الصفات العارضة العدم."
+   "html": "<span class=\"n\">٥٧</span> الأصل في الصفات العارضة العدم"
   },
   {
    "kind": "raw",
@@ -2783,13 +2861,19 @@ export default {
    "kind": "heading",
    "page": 49,
    "anchor": "h61",
-   "html": "<span class=\"n\">٥٨</span> القديم يترك على قدمه. (القديم على قدمه)."
+   "html": "<span class=\"n\">٥٨</span> القديم يترك على قدمه"
   },
   {
    "kind": "raw",
    "page": 49,
    "anchor": null,
    "html": "<div class=\"qs qs-meta\">ص ٤٩–٥٠</div>"
+  },
+  {
+   "kind": "side",
+   "page": 49,
+   "anchor": null,
+   "html": "(القديم على قدمه)"
   },
   {
    "kind": "raw",
@@ -2837,13 +2921,19 @@ export default {
    "kind": "heading",
    "page": 50,
    "anchor": "h62",
-   "html": "<span class=\"n\">٥٩</span> الضرر لا يكون قديما. <span class=\"side\">(تقيد للقاعدة السابقة)</span>"
+   "html": "<span class=\"n\">٥٩</span> الضرر لا يكون قديما"
   },
   {
    "kind": "raw",
    "page": 50,
    "anchor": null,
    "html": "<div class=\"qs qs-meta\">ص ٥٠–٥١</div>"
+  },
+  {
+   "kind": "side",
+   "page": 50,
+   "anchor": null,
+   "html": "(تقيد للقاعدة السابقة)"
   },
   {
    "kind": "raw",
@@ -2885,7 +2975,7 @@ export default {
    "kind": "heading",
    "page": 51,
    "anchor": "h63",
-   "html": "<span class=\"n\">٦٠</span> ما ثبت بيقين لا يرتفع إلا بيقين."
+   "html": "<span class=\"n\">٦٠</span> ما ثبت بيقين لا يرتفع إلا بيقين"
   },
   {
    "kind": "raw",
@@ -2927,7 +3017,7 @@ export default {
    "kind": "heading",
    "page": 52,
    "anchor": "h64",
-   "html": "<span class=\"n\">٦١</span> ترك الاستفصال في مقام الاحتمال ينزل منزلة العموم من المقال."
+   "html": "<span class=\"n\">٦١</span> ترك الاستفصال في مقام الاحتمال ينزل منزلة العموم من المقال"
   },
   {
    "kind": "raw",
@@ -2969,7 +3059,7 @@ export default {
    "kind": "heading",
    "page": 53,
    "anchor": "h65",
-   "html": "<span class=\"n\">٦٢</span> إنما تعتبر العادة إذا اطردت أو غلبت:"
+   "html": "<span class=\"n\">٦٢</span> إنما تعتبر العادة إذا اطردت أو غلبت"
   },
   {
    "kind": "raw",
@@ -3011,7 +3101,7 @@ export default {
    "kind": "heading",
    "page": 54,
    "anchor": "h66",
-   "html": "<span class=\"n\">٦٣</span> المعروف عرفا كالمشروط شرطا."
+   "html": "<span class=\"n\">٦٣</span> المعروف عرفا كالمشروط شرطا"
   },
   {
    "kind": "raw",
@@ -3053,7 +3143,7 @@ export default {
    "kind": "heading",
    "page": 55,
    "anchor": "h67",
-   "html": "<span class=\"n\">٦٤</span> إعمال الكلام أولى من إهماله."
+   "html": "<span class=\"n\">٦٤</span> إعمال الكلام أولى من إهماله"
   },
   {
    "kind": "raw",
@@ -3095,7 +3185,7 @@ export default {
    "kind": "heading",
    "page": 55,
    "anchor": "h68",
-   "html": "<span class=\"n\">٦٥</span> المطلق يجري على إطلاقه ما لم يقم دليل التقييد نصًا أو دلالة:"
+   "html": "<span class=\"n\">٦٥</span> المطلق يجري على إطلاقه ما لم يقم دليل التقييد نصًا أو دلالة"
   },
   {
    "kind": "raw",
@@ -3143,7 +3233,7 @@ export default {
    "kind": "heading",
    "page": 57,
    "anchor": "h69",
-   "html": "<span class=\"n\">٦٦</span> الحقيقةُ تُترك بدلالة العادة."
+   "html": "<span class=\"n\">٦٦</span> الحقيقةُ تُترك بدلالة العادة"
   },
   {
    "kind": "raw",
@@ -3167,7 +3257,7 @@ export default {
    "kind": "heading",
    "page": 57,
    "anchor": "h70",
-   "html": "<span class=\"n\">٦٧</span> السؤال مُعاد في الجواب."
+   "html": "<span class=\"n\">٦٧</span> السؤال مُعاد في الجواب"
   },
   {
    "kind": "raw",
@@ -3221,7 +3311,7 @@ export default {
    "kind": "heading",
    "page": 58,
    "anchor": "h71",
-   "html": "<span class=\"n\">٦٨</span> التأسيس أولى من التأكيد."
+   "html": "<span class=\"n\">٦٨</span> التأسيس أولى من التأكيد"
   },
   {
    "kind": "raw",
@@ -3269,7 +3359,7 @@ export default {
    "kind": "heading",
    "page": 59,
    "anchor": "h72",
-   "html": "<span class=\"n\">٦٩</span> إذا سقط الأصل سقط الفرع."
+   "html": "<span class=\"n\">٦٩</span> إذا سقط الأصل سقط الفرع"
   },
   {
    "kind": "raw",
@@ -3311,7 +3401,7 @@ export default {
    "kind": "heading",
    "page": 60,
    "anchor": "h73",
-   "html": "<span class=\"n\">٧٠</span> الأصل لا يجتمع مع البدل:"
+   "html": "<span class=\"n\">٧٠</span> الأصل لا يجتمع مع البدل"
   },
   {
    "kind": "raw",
@@ -3347,7 +3437,7 @@ export default {
    "kind": "heading",
    "page": 61,
    "anchor": "h74",
-   "html": "<span class=\"n\">٧١</span> الكتاب كالخطاب."
+   "html": "<span class=\"n\">٧١</span> الكتاب كالخطاب"
   },
   {
    "kind": "raw",
@@ -3401,7 +3491,7 @@ export default {
    "kind": "heading",
    "page": 62,
    "anchor": "h75",
-   "html": "<span class=\"n\">٧٢</span> الشرطُ الباطل لا يؤثر بالعقد."
+   "html": "<span class=\"n\">٧٢</span> الشرطُ الباطل لا يؤثر بالعقد"
   },
   {
    "kind": "raw",
@@ -3467,7 +3557,7 @@ export default {
    "kind": "heading",
    "page": 64,
    "anchor": "h76",
-   "html": "<span class=\"n\">٧٣</span> الساقط لا يعود."
+   "html": "<span class=\"n\">٧٣</span> الساقط لا يعود"
   },
   {
    "kind": "raw",
@@ -3521,7 +3611,7 @@ export default {
    "kind": "heading",
    "page": 65,
    "anchor": "h77",
-   "html": "<span class=\"n\">٧٤</span> الإسقاط قبل سبب الوجوب يكون لغواً."
+   "html": "<span class=\"n\">٧٤</span> الإسقاط قبل سبب الوجوب يكون لغواً"
   },
   {
    "kind": "raw",
@@ -3653,7 +3743,7 @@ export default {
    "kind": "heading",
    "page": 68,
    "anchor": "h80",
-   "html": "<span class=\"n\">٧٧</span> كل ما يصح تأبيده من عقود المعاوضات لا يصح توقيته."
+   "html": "<span class=\"n\">٧٧</span> كل ما يصح تأبيده من عقود المعاوضات لا يصح توقيته"
   },
   {
    "kind": "raw",
@@ -3689,7 +3779,7 @@ export default {
    "kind": "heading",
    "page": 68,
    "anchor": "h81",
-   "html": "<span class=\"n\">٧٨</span> الإطلاق محمول على العادة."
+   "html": "<span class=\"n\">٧٨</span> الإطلاق محمول على العادة"
   },
   {
    "kind": "raw",
@@ -3725,7 +3815,7 @@ export default {
    "kind": "heading",
    "page": 69,
    "anchor": "h82",
-   "html": "<span class=\"n\">٧٩</span> ما لا يمكن الإحتراز منه فهو معفو عنه."
+   "html": "<span class=\"n\">٧٩</span> ما لا يمكن الإحتراز منه فهو معفو عنه"
   },
   {
    "kind": "raw",
@@ -3761,7 +3851,7 @@ export default {
    "kind": "heading",
    "page": 70,
    "anchor": "h83",
-   "html": "<span class=\"n\">٨٠</span> كل ما أدى إثباته إلى نفيه فنفيه أولى."
+   "html": "<span class=\"n\">٨٠</span> كل ما أدى إثباته إلى نفيه فنفيه أولى"
   },
   {
    "kind": "raw",
@@ -3779,7 +3869,7 @@ export default {
    "kind": "heading",
    "page": 71,
    "anchor": "h84",
-   "html": "<span class=\"n\">٨١</span> يغتفر في الوسائل ما لا يغتفر في المقاصد."
+   "html": "<span class=\"n\">٨١</span> يغتفر في الوسائل ما لا يغتفر في المقاصد"
   },
   {
    "kind": "raw",
@@ -3821,13 +3911,25 @@ export default {
    "kind": "heading",
    "page": 72,
    "anchor": "h85",
-   "html": "<span class=\"n\">٨٢</span> الأيمان مبنية على الألفاظ لا على الأغراض <span class=\"side\">(النيات)</span>. (القاعدة حنفية)"
+   "html": "<span class=\"n\">٨٢</span> الأيمان مبنية على الألفاظ لا على الأغراض"
   },
   {
    "kind": "raw",
    "page": 72,
    "anchor": null,
    "html": "<div class=\"qs qs-meta\">ص ٧٢–٧٣</div>"
+  },
+  {
+   "kind": "side",
+   "page": 72,
+   "anchor": null,
+   "html": "(النيات)"
+  },
+  {
+   "kind": "side",
+   "page": 72,
+   "anchor": null,
+   "html": "(القاعدة حنفية)"
   },
   {
    "kind": "raw",
@@ -3869,7 +3971,7 @@ export default {
    "kind": "heading",
    "page": 73,
    "anchor": "h86",
-   "html": "<span class=\"n\">٨٣</span> العدل واجب في كل شيء والفضل مسنون."
+   "html": "<span class=\"n\">٨٣</span> العدل واجب في كل شيء والفضل مسنون"
   },
   {
    "kind": "raw",
@@ -3911,7 +4013,7 @@ export default {
    "kind": "heading",
    "page": 73,
    "anchor": "h87",
-   "html": "<span class=\"n\">٨٤</span> تضمن المثليات بمثلها والمتقومات بقيمتها."
+   "html": "<span class=\"n\">٨٤</span> تضمن المثليات بمثلها والمتقومات بقيمتها"
   },
   {
    "kind": "raw",
@@ -3947,7 +4049,7 @@ export default {
    "kind": "heading",
    "page": 74,
    "anchor": "h88",
-   "html": "<span class=\"n\">٨٥</span> إذا تعذر المسمى رُجع إلى القيمة."
+   "html": "<span class=\"n\">٨٥</span> إذا تعذر المسمى رُجع إلى القيمة"
   },
   {
    "kind": "raw",
@@ -3989,7 +4091,7 @@ export default {
    "kind": "heading",
    "page": 75,
    "anchor": "h89",
-   "html": "<span class=\"n\">٨٦</span> من سبق إلى المباحات فهو أحق بها من غيره."
+   "html": "<span class=\"n\">٨٦</span> من سبق إلى المباحات فهو أحق بها من غيره"
   },
   {
    "kind": "raw",
@@ -4043,7 +4145,7 @@ export default {
    "kind": "heading",
    "page": 76,
    "anchor": "h90",
-   "html": "<span class=\"n\">٨٧</span> تستعمل القرعة عند التزاحم ولا مميز لأحدهما."
+   "html": "<span class=\"n\">٨٧</span> تستعمل القرعة عند التزاحم ولا مميز لأحدهما"
   },
   {
    "kind": "raw",
@@ -4079,7 +4181,7 @@ export default {
    "kind": "heading",
    "page": 76,
    "anchor": "h91",
-   "html": "<span class=\"n\">٨٨</span> قد تتبعض الأحكام بحسب تفاوت أسبابها."
+   "html": "<span class=\"n\">٨٨</span> قد تتبعض الأحكام بحسب تفاوت أسبابها"
   },
   {
    "kind": "raw",
@@ -4121,7 +4223,7 @@ export default {
    "kind": "heading",
    "page": 77,
    "anchor": "h92",
-   "html": "<span class=\"n\">٨٩</span> إذا تزاحمت المصالح قُدم الأعلى منها."
+   "html": "<span class=\"n\">٨٩</span> إذا تزاحمت المصالح قُدم الأعلى منها"
   },
   {
    "kind": "raw",
@@ -4169,7 +4271,7 @@ export default {
    "kind": "heading",
    "page": 78,
    "anchor": "h93",
-   "html": "<span class=\"n\">٩٠</span> الحوائج الأصلية للإنسان لا تُعد مالا فاضلا."
+   "html": "<span class=\"n\">٩٠</span> الحوائج الأصلية للإنسان لا تُعد مالا فاضلا"
   },
   {
    "kind": "raw",
@@ -4205,7 +4307,7 @@ export default {
    "kind": "heading",
    "page": 78,
    "anchor": "h94",
-   "html": "<span class=\"n\">٩١</span> إذا قويت القرائن قُدمت على الأصل."
+   "html": "<span class=\"n\">٩١</span> إذا قويت القرائن قُدمت على الأصل"
   },
   {
    "kind": "raw",
@@ -4241,7 +4343,7 @@ export default {
    "kind": "heading",
    "page": 79,
    "anchor": "h95",
-   "html": "<span class=\"n\">٩٢</span> الغرر اليسير معفو عنه."
+   "html": "<span class=\"n\">٩٢</span> الغرر اليسير معفو عنه"
   },
   {
    "kind": "raw",
@@ -4277,7 +4379,7 @@ export default {
    "kind": "heading",
    "page": 80,
    "anchor": "h96",
-   "html": "<span class=\"n\">٩٣</span> الحكم يدور مع علته وجودًا وعدمًا."
+   "html": "<span class=\"n\">٩٣</span> الحكم يدور مع علته وجودًا وعدمًا"
   },
   {
    "kind": "raw",
@@ -4331,7 +4433,7 @@ export default {
    "kind": "heading",
    "page": 81,
    "anchor": "h97",
-   "html": "<span class=\"n\">٩٤</span> لا عبرة للتوهم."
+   "html": "<span class=\"n\">٩٤</span> لا عبرة للتوهم"
   },
   {
    "kind": "raw",
@@ -4367,7 +4469,7 @@ export default {
    "kind": "heading",
    "page": 81,
    "anchor": "h98",
-   "html": "<span class=\"n\">٩٥</span> لا حجة مع الاحتمال الناشئ عن دليل."
+   "html": "<span class=\"n\">٩٥</span> لا حجة مع الاحتمال الناشئ عن دليل"
   },
   {
    "kind": "raw",
@@ -4409,7 +4511,7 @@ export default {
    "kind": "heading",
    "page": 82,
    "anchor": "h99",
-   "html": "<span class=\"n\">٩٦</span> لا عبرة بالظن البين خطؤه."
+   "html": "<span class=\"n\">٩٦</span> لا عبرة بالظن البين خطؤه"
   },
   {
    "kind": "raw",
@@ -4439,7 +4541,7 @@ export default {
    "kind": "heading",
    "page": 83,
    "anchor": "h100",
-   "html": "<span class=\"n\">٩٧</span> المشغول لا يشغل."
+   "html": "<span class=\"n\">٩٧</span> المشغول لا يشغل"
   },
   {
    "kind": "raw",
@@ -4487,7 +4589,7 @@ export default {
    "kind": "heading",
    "page": 84,
    "anchor": "h101",
-   "html": "<span class=\"n\">٩٨</span> الشك بعد الفراغ من العبادة لا يؤثر."
+   "html": "<span class=\"n\">٩٨</span> الشك بعد الفراغ من العبادة لا يؤثر"
   },
   {
    "kind": "raw",
@@ -4523,7 +4625,7 @@ export default {
    "kind": "heading",
    "page": 85,
    "anchor": "h102",
-   "html": "<span class=\"n\">٩٩</span> حديث النفس معفو عنه مالم يقارنه كلام أو عمل."
+   "html": "<span class=\"n\">٩٩</span> حديث النفس معفو عنه مالم يقارنه كلام أو عمل"
   },
   {
    "kind": "raw",
@@ -4553,7 +4655,7 @@ export default {
    "kind": "heading",
    "page": 85,
    "anchor": "h103",
-   "html": "<span class=\"n\">١٠٠</span> يغتفر في التابع مالا يغتفر في المتبوع."
+   "html": "<span class=\"n\">١٠٠</span> يغتفر في التابع مالا يغتفر في المتبوع"
   },
   {
    "kind": "raw",
