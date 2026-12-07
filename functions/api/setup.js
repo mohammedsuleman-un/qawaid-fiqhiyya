@@ -11,12 +11,12 @@ import { importChapters } from '../../db/migrations/003_inhoud.js'
 import persons from '../../db/seed/personen.js'
 
 export async function onRequestPost ({ request, env, data: { conn } }) {
-  const applied = await migrate(conn, { max: 1 })
+  const asset = (path) => env.ASSETS.fetch(new URL(path, request.url)).then((r) => r.json())
+  const applied = await migrate(conn, { max: 1, asset })
   if (applied.length) return json({ ok: true, migrations: applied, pending: applied.pending, done: false })
 
   // Alleen een lege database krijgt de startboeken, één boek per aanroep.
   const [{ n }] = await conn.execute('SELECT COUNT(*) AS n FROM users')
-  const asset = (path) => env.ASSETS.fetch(new URL(path, request.url)).then((r) => r.json())
   const have = new Set((await conn.execute('SELECT slug FROM books')).map((r) => r.slug))
   const slug = Number(n) === 0 && (await asset('/db/seed/index.json')).find((s) => !have.has(s))
   if (!slug) return json({ ok: true, migrations: [], seeded: false, done: true })
