@@ -52,8 +52,9 @@ main{min-width:0}
 .book{font-family:var(--display);font-size:20px;line-height:2.05;text-align:justify}
 .book p{margin:0 0 8px}
 .book h2{font-size:22px;color:var(--head-ink);background:var(--head-bg);border-bottom:2px solid var(--head-line);padding:4px 12px;margin:26px 0 10px;line-height:1.6;scroll-margin-top:12px}
-/* Bladzijdenummers niet tonen (wens Mohammed, 7 dec 2026); het element blijft als anker voor links */
-.pg{height:0;margin:0;overflow:hidden;visibility:hidden}
+.pg{display:flex;align-items:center;gap:10px;margin:22px 0 10px;color:var(--muted);font-family:var(--body);font-size:12px}
+.pg::before,.pg::after{content:"";flex:1;border-top:1px dashed var(--line)}
+.pg span{border:1px solid var(--line);border-radius:99px;padding:0 10px}
 .ayah{color:var(--ayah);font-weight:700;font-size:1.08em}
 .hadith{color:var(--hadith);font-weight:700}
 .sharh,.sharh p{color:var(--sharh);font-style:italic;font-size:.93em}
@@ -70,6 +71,10 @@ mark{color:inherit}
 :root[data-theme="dark"]{--ayah-bg:#19301f;--hadith-bg:#33271a;--gold:#e3c77a;--gold-bg:#2f2814}
 .book h2 .n{display:inline-grid;place-items:center;min-width:1.75em;height:1.75em;padding:0 .2em;border-radius:99px;border:2px solid var(--head-line);background:var(--surface);color:var(--head-ink);margin-inline-end:8px;font-size:.85em;line-height:1}
 .book .qs-meta{display:none}
+.book h2.rule{font-size:28px;line-height:1.5;padding:14px 18px;margin:56px 0 18px;border-radius:14px 14px 4px 4px;border-bottom-width:3px;display:flex;align-items:center;gap:4px}
+.book h2.rule .n{flex:none;min-width:1.9em;height:1.9em;font-size:.9em;border-width:2px}
+.book h2.rule .tools{margin-inline-start:auto}
+@media (max-width:520px){.book h2.rule{font-size:23px;padding:10px 12px;margin-top:40px}}
 .book .qs{margin:0 0 18px}
 .book .qs>h3{font-family:var(--body);font-size:13.5px;font-weight:600;line-height:1.6;color:var(--muted);display:flex;align-items:center;gap:10px;margin:0 0 8px}
 .book .qs>h3::after{content:"";flex:1;border-top:1px solid var(--line)}
@@ -237,9 +242,8 @@ mark{color:inherit}
 <p class="legend"><span class="ayah">الآية</span> · <span class="hadith">الحديث</span> · <span>المصنِّف</span> · <span class="sharh" style="border:0;padding:0;margin:0">الشارح</span> · <span class="le">مثاله</span> · <span class="lm">مسألة / حكمه</span></p>
 <p class="dl"><a href="القواعد الفقهية.pdf" download>تحميل PDF</a></p>
 <article class="book">
-<div class="pg" id="p1"><span>1</span></div>
+<a id="p1"></a>
 <h2 id="h1">القواعد الفقهية</h2>
-<div class="qs qs-meta">ص ١–٣</div>
 <div class="qs qs-core"><h3>تعريف:</h3>
 <p class="core">علم يُعنى بتجميع الفروع الفقهية وحصرها في جمل وصيغ كبرى وعامة لتيسير الرجوع إليها وتسهيل إستحضارها والإستشهاد بها.</p>
 </div>
@@ -279,10 +283,9 @@ mark{color:inherit}
 <div class="qs qs-text">
 <p>الأمور والمقاصد:</p>
 </div>
-<div class="pg" id="p2"><span>2</span></div>
-<div class="pg" id="p3"><span>3</span></div>
-<h2 id="h2"><span class="n">١</span> المقاصد والإعتقادات معتبرة في التصرفات والعبارات كما هي معتبرة في التقربات والعبادات</h2>
-<div class="qs qs-meta">ص ٣</div>
+<a id="p2"></a>
+<a id="p3"></a>
+<h2 id="h2" class="rule"><span class="n">١</span> المقاصد والإعتقادات معتبرة في التصرفات والعبارات كما هي معتبرة في التقربات والعبادات</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">: هذه أهم قواعد الإسلام التي تبنى عليها معظم الأحكام والحد الفاصل بين الحلال والحرام، أشتهرت على ألسنة الفقهاء بالأمور بمقاصدها.</p>
 </div>
@@ -298,8 +301,7 @@ mark{color:inherit}
 <blockquote><cite>يقول ابن القيم:</cite><p>والصريح لم يكن موجباً لحكمه لذاته وإنما أوجبه لأنها تدل على قصد المتكلم به لمعناه لجريان اللفظ على لسانه اختيارا. فإذا ظهر قصده بخلاف معناه لم يجز أن يلزم بما لم يرده.</p></blockquote>
 <blockquote><cite>يقول أهل العلم:</cite><p>اللفظ الصريح يحتاج إلى نية.</p></blockquote>
 </div>
-<h2 id="h3"><span class="n">٢</span> العبرة في العقود بالمقاصد والمعاني لا الألفاظ والمباني</h2>
-<div class="qs qs-meta">ص ٣–٤</div>
+<h2 id="h3" class="rule"><span class="n">٢</span> العبرة في العقود بالمقاصد والمعاني لا الألفاظ والمباني</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">هذه القاعدة تعتبر فرعا للقاعدة الأولى (الأمور بمقاصدها).</p>
 <p class="core">المنظور إليه في ترتيب الأحكام على العقود هو قصد فاعلها منها، فينظر دائما إلى المعاني والمقاصد الحقيقية التي أرادها العاقدان من الألفاظ المستعملة في صيغة العقد.</p>
@@ -313,9 +315,8 @@ mark{color:inherit}
 <div class="qs qs-quotes"><h3>أقوال العلماء</h3>
 <blockquote><cite>قال تاج الدين السبكي (قاضي القضاة بدمشق):</cite><p>إنها مخصوصة في العقود فيما يظهر من كلام كثير من الأصحاب وكلام من أطلق محمول على من قيد بالعقود.</p></blockquote>
 </div>
-<div class="pg" id="p4"><span>4</span></div>
-<h2 id="h4"><span class="n">٣</span> لا ينسب إلى ساكت قول، والسكوت في معرض الحاجة هو بيان</h2>
-<div class="qs qs-meta">ص ٤–٥</div>
+<a id="p4"></a>
+<h2 id="h4" class="rule"><span class="n">٣</span> لا ينسب إلى ساكت قول، والسكوت في معرض الحاجة هو بيان</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">المتقرر بين العلماء أن الأحكام في هذه الدنيا بين الناس تكون على ظواهرهم أما ما يبطنونه في نفوسهم فأمره إلى الله.</p>
 </div>
@@ -336,9 +337,8 @@ mark{color:inherit}
 <blockquote><cite>قال الإمام السرخصي.</cite><p>إن سكوت المالك حين يرى الغير يبيع ملكه محتملا. قد يكون بطريق الرضا وقد يكون بطريق التعاون للتصرف الفضولي وقلة الالتفات وقد يكون بطريق التعجب وينظر إلى ما تكون عاقبة فعله والمحتمل لا يكون حجة.</p></blockquote>
 <div class="side">السرخصي: أشهر كتبه المبسوط.</div>
 </div>
-<div class="pg" id="p5"><span>5</span></div>
-<h2 id="h5"><span class="n">٤</span> لا عبرة للدلالة في مقابلة التصريح</h2>
-<div class="qs qs-meta">ص ٥–٦</div>
+<a id="p5"></a>
+<h2 id="h5" class="rule"><span class="n">٤</span> لا عبرة للدلالة في مقابلة التصريح</h2>
 <div class="qs qs-list"><h3>من صيغ القاعدة</h3>
 <ul class="lst"><li>وتعرف أيضا بقاعدة: الصريح أقوى من الدلالة</li><li>لا قوام للدلالة مع النص</li><li>اعتبار الصريح أولى من إعتبار الدلالة عند تعارضهما.</li></ul>
 </div>
@@ -357,9 +357,8 @@ mark{color:inherit}
 <div class="qs qs-list"><h3>إستثناء من القاعدة:</h3>
 <ul class="lst"><li>دلالة الشرع أقوى من صريح العبد لعدم إحتمال دلالة الشرع. كمسألة الولد للفراش.</li></ul>
 </div>
-<div class="pg" id="p6"><span>6</span></div>
-<h2 id="h6"><span class="n">٥</span> ذكر بعض ما لا يتجزأ كذكره كله</h2>
-<div class="qs qs-meta">ص ٦</div>
+<a id="p6"></a>
+<h2 id="h6" class="rule"><span class="n">٥</span> ذكر بعض ما لا يتجزأ كذكره كله</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">متى ذكر المكلف بعضها ثبت عليه شرعا كلها.</p>
 <p class="core">أما يتجزأ فلا يثبت له حكم الكل عند ذكر البعض.</p>
@@ -376,8 +375,7 @@ mark{color:inherit}
 <div class="qs qs-quotes"><h3>أقوال العلماء</h3>
 <blockquote><cite>قال الإمام بدر الدين الزركشي:</cite><p>ما لا يقبل التبعيض يكون إختيار بعضه كاختيار كله، وإسقاط بعضه كإسقاط كله (كتاب المنثور في القواعد).</p></blockquote>
 </div>
-<h2 id="h7"><span class="n">٦</span> اليقين لا يزول بالشك</h2>
-<div class="qs qs-meta">ص ٦–٧</div>
+<h2 id="h7" class="rule"><span class="n">٦</span> اليقين لا يزول بالشك</h2>
 <div class="side">(أي حكمه)</div>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>اليقين:</b><p>علم لا تردد معه بينما الشك هو التردد.</p></div><div class="term"><b>الشك</b><p>: تعارض أمرين يستحيل الترجيح بينهما.</p></div></div>
@@ -398,9 +396,8 @@ mark{color:inherit}
 <blockquote><cite>قال السيوطي في الأشباه والنظائر:</cite><p>اعلم أن هذه القاعدة تدخل في جميع أبواب الفقه والمسائل المخرجة عليها تبلغ ثلاثة أرباع الفقه وأكثر.</p></blockquote>
 <blockquote><cite>قال شهاب الدين القرافي المالكي في الفروق:</cite><p>وهذه القاعدة مجمع عليها وهي أن كل مشكوك فيه يجعل كالمعدوم الذي يجزم بعدمه.</p></blockquote>
 </div>
-<div class="pg" id="p7"><span>7</span></div>
-<h2 id="h8"><span class="n">٧</span> الأصل براءة الذمة</h2>
-<div class="qs qs-meta">ص ٧</div>
+<a id="p7"></a>
+<h2 id="h8" class="rule"><span class="n">٧</span> الأصل براءة الذمة</h2>
 <div class="side">(متولدة من القاعدة الأولى)</div>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>الذمة:</b><p>النفس / الذات عليها عهد.</p></div></div>
@@ -414,8 +411,7 @@ mark{color:inherit}
 <div class="qs qs-list"><h3>من تبعات هذه القاعدة ومن فروعات هذه القاعدة:</h3>
 <ul class="lst"><li>① من إدعى على غيره حقاً فالأصل عدمه إلا إذا أثبت المدعي ذلك.</li><li>② إذا اختلف المستقرض والمقرض في مقدار القرض فالقول قول المستقرض وعلى المقرض البينة.</li><li>③ إذا اختلف شخص مع آخر أتلف له شيئاً واختلف فيه الخبراء في قيمة الشيء، فالأصل براءة الذمة فالعمل يكون بأقل القيمتين.</li><li>④ إذا ادعى رجل على بكر أن وليها زوجها منه والبكر تقول رفضته، فالقول هنا قول البكر.</li><li>⑤ قاتل الصيد المحرم غير متعمد. لا شيء عليه.</li></ul>
 </div>
-<h2 id="h9"><span class="n">٨</span> الأصل بقاء ما كان على ما كان</h2>
-<div class="qs qs-meta">ص ٧–٨</div>
+<h2 id="h9" class="rule"><span class="n">٨</span> الأصل بقاء ما كان على ما كان</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">تعني كذلك الإستصحاب وهو أنه ما ثبت في الزمن الماضي الأصل بقاؤه في الزمن المستقبل إلا إذا وجد ما يغيره.</p>
 </div>
@@ -434,9 +430,8 @@ mark{color:inherit}
 <div class="qs qs-quotes"><h3>أقوال العلماء</h3>
 <blockquote><cite>يقول ابن تيمية:</cite><p>الأصل في العقود والشروط الجواز والصحة ولا يحرم ولا يبطل منها إلا ما دل على ذلك نص أو قياس عند من يقول به. <span class="side">(أي بالقياس)</span>.</p></blockquote>
 </div>
-<div class="pg" id="p8"><span>8</span></div>
-<h2 id="h10"><span class="n">٩</span> الأصل إضافة الحادث إلى أقرب أوقاته</h2>
-<div class="qs qs-meta">ص ٨</div>
+<a id="p8"></a>
+<h2 id="h10" class="rule"><span class="n">٩</span> الأصل إضافة الحادث إلى أقرب أوقاته</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">لأن الحادث يضاف دائما إلى أقرب أوقاته إلا بقرينة تحيله إلى الأبعد.</p>
 </div>
@@ -446,8 +441,7 @@ mark{color:inherit}
 <div class="qs qs-ev"><h3>دليله:</h3>
 <ul class="ev"><li class="evp"><span class="q">من صاد [؟]</span></li></ul>
 </div>
-<h2 id="h11"><span class="n">١٠</span> إذا ضاق الأمر إتسع وإذا اتسع ضاق</h2>
-<div class="qs qs-meta">ص ٨–٩</div>
+<h2 id="h11" class="rule"><span class="n">١٠</span> إذا ضاق الأمر إتسع وإذا اتسع ضاق</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">وهي من كلام الشافعي وهو أول من قال بها وهي مندرجة تحت قاعدة المشقة تجلب التيسير.</p>
 <p class="core">معناها إذا أصابك ضيق وحرج فالشريعة تسهل عليك فإذا ذهب الضيق رجع الأمر إلى ما كان عليه.</p>
@@ -464,9 +458,8 @@ mark{color:inherit}
 <div class="qs qs-list"><h3>قال أهل العلم الشافعي: إستخدم هذه القاعدة في 3 مواضع.</h3>
 <ul class="lst"><li>① إذا فقدت المرأة وليها في سفر فولت أمرها رجلا أجنبيا فقال الشافعي يجوز. فقال له أحد الحاضرين كيف هذا. فقال إذا ضاق الأمر إتسع.</li><li>② سئل الشافعي عن [؟] أيجوز الوضوء منها فقال إذا ضاق الأمر إتسع.</li><li>③ سئل عن الذباب يجلس على غائط ثم يقع على الثوب. فقال إذا ضاق الأمر إتسع.</li></ul>
 </div>
-<div class="pg" id="p9"><span>9</span></div>
-<h2 id="h12"><span class="n">١١</span> المشقة تجلب التيسير</h2>
-<div class="qs qs-meta">ص ٩</div>
+<a id="p9"></a>
+<h2 id="h12" class="rule"><span class="n">١١</span> المشقة تجلب التيسير</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">لها صلة بالقاعدة السابقة وهي رحمة من الله عز وجل</p>
 <p class="core">وأجمع العلماء على هذه القاعدة.</p>
@@ -480,8 +473,7 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>أمثلة:</h3>
 <div class="exl"><div class="exr"><span>المريض لا يستطيع أن يصلي قائما</span><span class="arrow">←</span><span class="res">فيصلي قاعداً أو على جنبه.</span></div><div class="exr one"><span>رخص السفر كلها: قصر الصلاة. جواز الجمع. المسح على الخفين..</span></div></div>
 </div>
-<h2 id="h13"><span class="n">١٢</span> الضرورات تبيح المحظورات</h2>
-<div class="qs qs-meta">ص ٩–١٠</div>
+<h2 id="h13" class="rule"><span class="n">١٢</span> الضرورات تبيح المحظورات</h2>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>المحظور:</b><p>المحرم الممنوع</p></div><div class="term"><b>الضرورة:</b><p>بلوغ الإنسان حدا إن لم يتناول الممنوع هلك أو قاربه (غلبة الظن وليس اليقين بالهلاك).</p></div></div>
 </div>
@@ -503,9 +495,8 @@ mark{color:inherit}
 <div class="qs qs-quotes"><h3>أقوال العلماء</h3>
 <blockquote><cite>قال الصاوي:</cite><p>يجوز للعليل أكل الميتة وشرب الدم والبول إذا أخبره طبيب مسلم أن شفاءه به. ولم يجد من المباح ما يقوم مقامه. وإن قال الطبيب يتعجل شفاؤك به ففيه وجهان.</p></blockquote>
 </div>
-<div class="pg" id="p10"><span>10</span></div>
-<h2 id="h14"><span class="n">١٣</span> الضرورات تقدر بقدرها</h2>
-<div class="qs qs-meta">ص ١٠–١١</div>
+<a id="p10"></a>
+<h2 id="h14" class="rule"><span class="n">١٣</span> الضرورات تقدر بقدرها</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">يباح من المحظور ما يدفع الضرر فقط. لأن الأصل التحريم وأبيح للضرورة ما دامت قائمة.</p>
 </div>
@@ -518,17 +509,15 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>مثال:</h3>
 <div class="exl"><div class="exr"><span>من غص بلقمة أثناء الأكل ولم يجد ما يدفع اللقمة سوى الخمر.</span><span class="arrow">←</span><span class="res">جاز له أن يشربه بمقدار ما يزيل الغصة.</span></div><div class="exr"><span>طبيب إضطر أن ينظر إلى عورة آخر.</span><span class="arrow">←</span><span class="res">جاز له بقدر الضرورة، والمريض يكشف بقدر الضرورة.</span></div></div>
 </div>
-<div class="pg" id="p11"><span>11</span></div>
-<h2 id="h15"><span class="n">١٤</span> الحاجة تنزل منزلة الضرورة عامة أو خاصة</h2>
-<div class="qs qs-meta">ص ١١</div>
+<a id="p11"></a>
+<h2 id="h15" class="rule"><span class="n">١٤</span> الحاجة تنزل منزلة الضرورة عامة أو خاصة</h2>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>الحاجة:</b><p>حالة تستدعي تيسيرا لرفع ضيق يجده المكلف. وإذا لم يصل إلى الضيق الذي تبيحه الضرورة.</p></div></div>
 </div>
 <div class="qs qs-points"><h3>الفرق بين الضرورة والحاجة</h3>
 <ul class="points"><li>الضرورة والحاجة يجتمعان من حيث إفتقار الإنسان إليهما كليهما وأنهما حالة صعبة. إلا أن الضرورة أشد صعوبة لأن فيها هلاك. أما الحاجة فهي أقل حرجا فيها يكون الضيق والشدة. ثم إن الحاجة تتصف بالإستمرارية. أما الضرورة فتكون مؤقتة.</li></ul>
 </div>
-<h2 id="h16"><span class="n">١٥</span> ما حرم سدا للذريعة أبيح للمصلحة الراجحة والحاجة</h2>
-<div class="qs qs-meta">ص ١١–١٢</div>
+<h2 id="h16" class="rule"><span class="n">١٥</span> ما حرم سدا للذريعة أبيح للمصلحة الراجحة والحاجة</h2>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>تحريم وسائل</b><p>ما حرم سدا للذريعة فهو <mark class="y">تحريم وسائل</mark>: بمعنى أنه حرم لأنه وسيلة لارتكاب المحرم عكس ما حرم لذاته أو تحريم مقاصد. لذلك جاز وأبيح عند المصلحة الراجحة أو الحاجة إن كانت لا تتحقق إلا به.</p></div><div class="term"><b>تحريم مقاصد</b><p>أما ما حرم لذاته: <mark class="y">تحريم مقاصد</mark>: فلا يباح إلا عند الضرورة.</p></div></div>
 </div>
@@ -547,9 +536,8 @@ mark{color:inherit}
 <blockquote><cite>قال ابن القيم:</cite><p>وما حرم سدًا للذريعة أبيح للمصلحة الراجحة، كما أبيحت العرايا من ربا الفضل. كما أبيحت ذوات الأسباب من الصلوات بعد الفجر والعصر.</p></blockquote>
 <blockquote><cite>قال ابن تيمية:</cite><p>الشريعة جميعها مبنية على أن المفسدة المقتضية للتحريم إذا عارضتها حاجة راجحة أبيح المحرم.</p></blockquote>
 </div>
-<div class="pg" id="p12"><span>12</span></div>
-<h2 id="h17"><span class="n">١٦</span> الاضطرار لا يبطل حق الغير</h2>
-<div class="qs qs-meta">ص ١٢</div>
+<a id="p12"></a>
+<h2 id="h17" class="rule"><span class="n">١٦</span> الاضطرار لا يبطل حق الغير</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">الاضطرار قد يرفع الإثم عن المضطر إذا باشر المحظور شرعًا كما في أكل المضطر لحم الميتة لدفع الهلاك عن نفسه جوعًا. إلا أن هذا الاضطرار لا يبطل حق الآخرين. فالإثم مرفوع والضمان لازم،</p>
 </div>
@@ -562,8 +550,7 @@ mark{color:inherit}
 <div class="qs qs-quotes"><h3>أقوال العلماء</h3>
 <blockquote><cite>قال ابن رجب:</cite><p>من أتلف شيئًا لدفع أذاه به ضمن، ومن أتلف شيئًا لدفع أذاه له لم يضمن.</p></blockquote>
 </div>
-<h2 id="h18"><span class="n">١٧</span> ما حرم أخذه حرم إعطاؤه</h2>
-<div class="qs qs-meta">ص ١٢–١٣</div>
+<h2 id="h18" class="rule"><span class="n">١٧</span> ما حرم أخذه حرم إعطاؤه</h2>
 <div class="qs qs-ev"><h3>الأدلة</h3>
 <ul class="ev"><li class="evh"><span class="src">قال (ص)</span><span class="q"><span class="hadith">«إن الله إذا حرم شيئًا حرم ثمنه»</span> [؟].</span></li><li class="evh"><span class="src">وقوله (ص) في الربا:</span><span class="q"><span class="hadith">«الآخذ والمعطي سواء»</span>.</span></li><li class="evh"><span class="src">وقال (ص)</span><span class="q"><span class="hadith">«لعن آكل الربا وموكله وكاتبه وشاهديه»</span>.</span></li><li class="eva"><span class="src">قال تعالى:</span><span class="q"><span class="ayah">﴿وتعاونوا على البر والتقوى ولا تعاونوا على الإثم والعدوان﴾</span>.</span></li></ul>
 </div>
@@ -573,9 +560,8 @@ mark{color:inherit}
 <div class="qs qs-quotes"><h3>أقوال العلماء</h3>
 <blockquote><cite>قال ابن حزم (المحلى):</cite><p>فأما من منع من حقه فأعطى ليدفع عن نفسه الظلم فذلك مباح للمعطي، والآخذ آثم. ، استدل بقوله تعالى <span class="ayah">﴿لا يكلف الله نفسًا إلا وسعها﴾</span>. وقوله (ص) <span class="hadith">«إذا أمرتكم بأمر فأتوا منه ما استطعتم»</span>.</p></blockquote>
 </div>
-<div class="pg" id="p13"><span>13</span></div>
-<h2 id="h19"><span class="n">١٨</span> الضرر يزال</h2>
-<div class="qs qs-meta">ص ١٣</div>
+<a id="p13"></a>
+<h2 id="h19" class="rule"><span class="n">١٨</span> الضرر يزال</h2>
 <div class="side">(قاعدة كلية كبرى)</div>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">وتتفرع منها قواعد عدة.</p>
@@ -590,17 +576,15 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>إزالة الضرر له حالات:</h3>
 <div class="exl"><div class="exr"><span>الحالة ①: أن يزال بضرر أخف منه</span><span class="arrow">←</span><span class="res">فهنا يجب. مثال: إنفاق المال في الدعوة.</span></div><div class="exr"><span>الحالة ②: 〃 〃 بمثله أو أكثر منه،</span><span class="arrow">←</span><span class="res">لا يجوز. مثال: حاول إزالة الطاغية مما أدى إلى سفك الدماء.</span></div><div class="exr"><span>لو انتهت مدة إجارة الأرض الزراعية قبل الحصاد</span><span class="arrow">←</span><span class="res">تبقى الأرض للمستأجر حتى يحصد بثمن المثل</span></div><div class="exr one"><span>الحجر على السفيه والمجنون والمفلس من باب سد الضرر</span></div><div class="exr one"><span>مشروعية خيار البيع.</span></div></div>
 </div>
-<h2 id="h20"><span class="n">٢٠</span> الضرر يدفع بقدر الإمكان</h2>
-<div class="qs qs-meta">ص ١٣–١٤</div>
+<h2 id="h20" class="rule"><span class="n">٢٠</span> الضرر يدفع بقدر الإمكان</h2>
 <div class="qs qs-ex"><h3>مثال:</h3>
 <div class="exl"><div class="exr one"><span>① رد المعتدي ودفعه بإعطائه قدرًا من المال.</span></div><div class="exr one"><span>② الجهاد شرع لدفع الضرر.</span></div><div class="exr one"><span>③ الحجر على المفلس مع أن له الحق بالتصرف في ماله دفعًا للضرر.</span></div><div class="exr one"><span>④ منع القاضي للمدين بالسفر بناءً على طلب الدائن.</span></div><div class="exr"><span>⑤ الشفعة:</span><span class="arrow">←</span><span class="res">يشفع جاره أو شريكه فيبيع له، ويجعله أولى ممن هو أبعد.</span></div><div class="exr one"><span>⑥ وجد شيئًا من المتاع عند من أفلس فيأخذه.</span></div><div class="exr one"><span>⑦ خيار الشرط</span></div></div>
 </div>
 <div class="qs qs-ev"><h3>دليل الشفعة:</h3>
 <ul class="ev"><li class="evp"><span class="q">جابر بن عبد الله قال: قضى النبي (ص) بالشفعة في كل شركة ما لم تقسم (مسلم)</span></li></ul>
 </div>
-<div class="pg" id="p14"><span>14</span></div>
-<h2 id="h21"><span class="n">٢١</span> يتحمل الضرر الخاص لدفع الضرر العام</h2>
-<div class="qs qs-meta">ص ١٤–١٥</div>
+<a id="p14"></a>
+<h2 id="h21" class="rule"><span class="n">٢١</span> يتحمل الضرر الخاص لدفع الضرر العام</h2>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>الضرر العام:</b><p>يصيب عموم الناس فلا اختصاص لأحد به فالكل معرض له.</p></div><div class="term"><b>الضرر الخاص:</b><p>يصيب فردًا معينًا أو مجموعة أو فئة معينة من الناس. وهو دون الضرر العام.</p></div></div>
 </div>
@@ -613,9 +597,8 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>أمثلة:</h3>
 <div class="exl"><div class="exr one"><span>إيقاف الجمعة والجماعات منعًا لتفشي الوباء.</span></div><div class="exr one"><span>جواز هدم البيت الذي يكون حائلًا بين انتشار النار بشدة.</span></div><div class="exr one"><span>جواز السكوت على المنكر إذا ترتب على الإنكار ضرر أعظم.</span></div><div class="exr one"><span>يجبر صاحب الملك على بيع الجبل إذا كان فيه مصلحة العامة.</span></div><div class="exr one"><span>يجبر صاحب الملك على البيع إذا احتاجه ولي الأمر لمصلحة العامة.</span></div><div class="exr"><span>حماية لعقول الناس</span><span class="arrow">←</span><span class="res">حرمة الأمور المؤدية لإفساد عقول الناس (الخمر)</span></div><div class="exr"><span>حماية للنسل وضياع الأنساب</span><span class="arrow">←</span><span class="res">حرم الزنا.</span></div><div class="side">(صلح الحديبية.)</div><div class="exr one"><span>التعزير بغرامة على المسرع أو متجاوز الإشارة الحمراء.</span></div><div class="exr one"><span>منع الحجاج الذين لا تصريح معهم من دخول مكة في موسم الحج.</span></div></div>
 </div>
-<div class="pg" id="p15"><span>15</span></div>
-<h2 id="h22"><span class="n">٢٢</span> الضرر الأشد يزال بالضرر الأخف</h2>
-<div class="qs qs-meta">ص ١٥</div>
+<a id="p15"></a>
+<h2 id="h22" class="rule"><span class="n">٢٢</span> الضرر الأشد يزال بالضرر الأخف</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">القاعدة التي قبلها متعلقة بمن يقع عليه الضرر وهذه القاعدة تتعلق بالضرر نفسه.</p>
 </div>
@@ -634,8 +617,7 @@ mark{color:inherit}
 <div class="qs qs-quotes"><h3>أقوال العلماء</h3>
 <blockquote><cite>يقول شيخ الإسلام:</cite><p>فلا يجوز دفع الفساد القليل بالفساد الكثير ولا دفع أخف (أقل) الضررين لتحصيل أعظم الضررين. فإن الشريعة جاءت لتحصيل المصالح وتكميلها وتعطيل المفاسد وتقليلها بقدر الإمكان، ومطلوبها ترجيح خير الخيرين إذا لم يمكن أن يجتمعا جميعًا، ودفع شر الشرين إذا لم يمكن أن يندفعا جميعًا.</p></blockquote>
 </div>
-<h2 id="h23"><span class="n">١٩</span> الضرر لا يزال بمثله</h2>
-<div class="qs qs-meta">ص ١٥–١٦</div>
+<h2 id="h23" class="rule"><span class="n">١٩</span> الضرر لا يزال بمثله</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">هذه القاعدة قيد لقاعدة الضرر يزال.</p>
 <p class="core">فالضرر مهما كان فهو واجب الإزالة، لكن هذا لا يكون بإحداث ضرر مثله، من باب أولى بما هو أكثر منه.</p>
@@ -646,9 +628,8 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>أمثلة:</h3>
 <div class="exl"><div class="exr one"><span>لا يجوز للمحتاج والمضطر ممن يموت جوعًا بأخذ مال مضطر آخر هو أيضًا محتاج لشراء الطعام.</span></div><div class="exr"><span>دجاجة ابتلعت لؤلؤة</span><span class="arrow">←</span><span class="res">فلصاحب اللؤلؤة تملك الدجاجة مقابل ثمنها</span></div><div class="exr"><span>سفينة يخشى عليها وما فيها من الغرق</span><span class="arrow">←</span><span class="res">فله أن يلقي بالمتاع والسلع ويدفع التعويض لأصحابها.</span></div><div class="exr one"><span>شق بطن المرأة الميتة لاستخراج الجنين.</span></div></div>
 </div>
-<div class="pg" id="p16"><span>16</span></div>
-<h2 id="h24"><span class="n">٢٣</span> درأ المفاسد أولى من جلب المصالح</h2>
-<div class="qs qs-meta">ص ١٦–١٧</div>
+<a id="p16"></a>
+<h2 id="h24" class="rule"><span class="n">٢٣</span> درأ المفاسد أولى من جلب المصالح</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">هذا عند التعارض فيقدم غالبًا درأ المفاسد. لأن المنهيات أخف على الشخص للترك من المأمورات أن تؤتى.</p>
 <p class="core">القاعدة ليست على إطلاقها وإنما في حالة التساوي والتردد.</p>
@@ -665,9 +646,8 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>أمثلة:</h3>
 <div class="exl"><div class="exr"><span>المرأة لا تغتسل بين الرجال لو لم تجد سترة</span><span class="arrow">←</span><span class="res">لكن تؤخر الغسل لأن في الغسل مصلحة ودرأ المفسدة وهو نظر الرجال إليها أولى من جلب المصلحة (الغسل). وقالوا أما الرجل فيغتسل.</span></div><div class="exr"><span>الكذب في إصلاح ذات البين جائز.</span><span class="arrow">←</span><span class="res">لأن درأ المفسدة (الخلاف) أولى من مصلحة الصدق (وعدم الكذب).</span></div><div class="exr"><span>المضمضة تكره للصائم</span><span class="arrow">←</span><span class="res">درأ للمفسدة (ولوج الماء في حلقه).</span></div></div>
 </div>
-<div class="pg" id="p17"><span>17</span></div>
-<h2 id="h25"><span class="n">٢٤</span> لا ينكر تغير الأحكام بتغير الأزمان والمكان</h2>
-<div class="qs qs-meta">ص ١٧</div>
+<a id="p17"></a>
+<h2 id="h25" class="rule"><span class="n">٢٤</span> لا ينكر تغير الأحكام بتغير الأزمان والمكان</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">الشريعة صالحة لكل زمان ومكان بخلاف الشرائع المتقدمة. لأن الأنبياء كانت تأتي إلى أقوامها خاصة وتعالج فيها مشكلة خاصة أما نبينا (ص) فقد بعث للناس عامة.</p>
 <p class="core">الشريعة تتجدد بتجدد النظر في النصوص الشرعية والاستنباط منها.</p>
@@ -683,8 +663,7 @@ mark{color:inherit}
 <blockquote><cite>قال ابن القيم:</cite><p>الأحكام الشرعية قسمين: الثوابت والمتغيرات. القسم الأول: الأحكام التي لا تتغير. (الواجبات / المحرمات). القسم الثاني: الأحكام التي تتغير بحسب اقتضاء المصلحة. وهي التي جعلها الشارع خاضعة لظروف الواقع.</p></blockquote>
 <div class="side">سؤال: هل نفهم من كلام ابن القيم أن التغير من الأحكام لا يكون إلا فيما دون الواجب والمحرم؟</div>
 </div>
-<h2 id="h26"><span class="n">٢٥</span> العادة محكمة</h2>
-<div class="qs qs-meta">ص ١٧–١٨</div>
+<h2 id="h26" class="rule"><span class="n">٢٥</span> العادة محكمة</h2>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>العادة:</b><p>الأمر المتكرر ومن ذلك العيد، وهي مأخوذة من العودة.</p></div></div>
 </div>
@@ -704,9 +683,8 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>أمثلة:</h3>
 <div class="exl"><div class="exr one"><span>الأطعمة / الحقوق الزوجية / النفقات الزوجية.</span></div></div>
 </div>
-<div class="pg" id="p18"><span>18</span></div>
-<h2 id="h27"><span class="n">٢٦</span> الممتنع عادة كالممتنع حقيقة</h2>
-<div class="qs qs-meta">ص ١٨–١٩</div>
+<a id="p18"></a>
+<h2 id="h27" class="rule"><span class="n">٢٦</span> الممتنع عادة كالممتنع حقيقة</h2>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>الممتنع حقيقة:</b><p>هو ما لا يمكن وقوعه عقلًا (مستحيل). لا يعهد وقوعه بين الناس عادة ولو كان فيه احتمال عقلي. (كادعاء شخص أكبر منه وقال هو ابني).</p></div></div>
 </div>
@@ -717,9 +695,8 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>مثال:</h3>
 <div class="exl"><div class="exr one"><span>ادعاء رجل معروف بالفقر، بمبلغ كبير على رجل معروف بالغنى.</span></div><div class="exr one"><span>أن يرث طفل يتيم مبلغ ضخم ثم إدعى الولي أنه انفق عليه كل المبلغ في سنة واحدة ولا يظهر ذلك على الطفل.</span></div></div>
 </div>
-<div class="pg" id="p19"><span>19</span></div>
-<h2 id="h28"><span class="n">٢٧</span> العبرة للغالب الشائع لا النادر</h2>
-<div class="qs qs-meta">ص ١٩</div>
+<a id="p19"></a>
+<h2 id="h28" class="rule"><span class="n">٢٧</span> العبرة للغالب الشائع لا النادر</h2>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>الأمر الشائع:</b><p>أصبح معلومًا بين الناس وشائعًا بينهم.</p></div><div class="term"><b>〃 النادر:</b><p>القليل الحدوث.</p></div></div>
 </div>
@@ -732,8 +709,7 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>أمثلة:</h3>
 <div class="exl"><div class="exr one"><span>مسألة الخمر مبنية على الشائع (الضرر) لا النادر (المنافع) حتى لا تحرم.</span></div><div class="exr"><span>الحكم بالبلوغ لمن بلغ 15 سنة ولو لم تظهر عليه العلامات،</span><span class="arrow">←</span><span class="res">إذ أن الشائع هو بلوغ الطفل لـ 15 سنة.</span></div><div class="exr"><span>قصر الصلاة في السفر، والحكمة دفع مشقة السفر، لكنها لا تنضبط لاختلافها بحسب الأشخاص والأحوال والأزمان...</span><span class="arrow">←</span><span class="res">فأقيم السفر علة للتقصير، حيث أينما وجد السفر وجد التقصير.</span></div><div class="exr"><span>رد شهادة العدو على عدوه والصديق لصديقه،</span><span class="arrow">←</span><span class="res">لأن الغالب في الأول عدم الإنصاف وفي الثاني المحاباة والميل.</span></div><div class="exr"><span>المستحاضة إذا لم تكن لها عادة، وبقيت على حالها.</span><span class="arrow">←</span><span class="res">فترجع إلى الغالب الشائع.</span></div></div>
 </div>
-<h2 id="h29"><span class="n">٢٨</span> التابع تابع</h2>
-<div class="qs qs-meta">ص ١٩–٢٠</div>
+<h2 id="h29" class="rule"><span class="n">٢٨</span> التابع تابع</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">ويعبر عليها بعض الفقهاء بـ: التابع في الوجود للشيء تابع في الحكم</p>
 <p class="core">أي أن التابع لا ينبغي أن يفرد عن متبوعه بحكم خاص.</p>
@@ -745,9 +721,8 @@ mark{color:inherit}
 <div class="qs qs-core"><h3>خلاصة:</h3>
 <p class="core">كلما رأيت شيئًا يتبع شيئًا فاعلم أنه يأخذ حكم متبوعه.</p>
 </div>
-<div class="pg" id="p20"><span>20</span></div>
-<h2 id="h30"><span class="n">٢٩</span> البينة على المدعي واليمين على من أنكر</h2>
-<div class="qs qs-meta">ص ٢٠–٢١</div>
+<a id="p20"></a>
+<h2 id="h30" class="rule"><span class="n">٢٩</span> البينة على المدعي واليمين على من أنكر</h2>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>المدعي</b><p>المدعي يدعي الحق والمدعى عليه يدعي انتفاء الحق.</p></div><div class="term"><b>البينة:</b><p>الشهود / قرينة قوية جدًا / المدعى يقر بذلك.</p></div></div>
 </div>
@@ -766,9 +741,8 @@ mark{color:inherit}
 <div class="qs qs-list"><h3>استثناء:</h3>
 <ul class="lst"><li>قد يطلب القاضي من المدعي أن يحلف بعد أن يأتي بالبينة.</li></ul>
 </div>
-<div class="pg" id="p21"><span>21</span></div>
-<h2 id="h31"><span class="n">٣٠</span> الخراج بالضمان</h2>
-<div class="qs qs-meta">ص ٢١–٢٢</div>
+<a id="p21"></a>
+<h2 id="h31" class="rule"><span class="n">٣٠</span> الخراج بالضمان</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">على قدر غنمك تكون خسارتك وعلى قدر خسارتك يكون غنمك.</p>
 <p class="core">الغنم لا يمكن أن يكون من جانبين لأنه مخالف للعدل الشرعي.</p>
@@ -785,9 +759,8 @@ mark{color:inherit}
 <div class="qs qs-core"><h3>خلاصة القاعدة:</h3>
 <p class="core">لفظ القاعدة هو حديث نبوي أخرجه ابن ماجة الشيء الذي تكون مؤونته على إنسان حيث إذا تلف كان عائدًا عليه وضمنه، تكون غلته ومنفعته خاصة به. (الغنم في مقابلة الغرم).</p>
 </div>
-<div class="pg" id="p22"><span>22</span></div>
-<h2 id="h32"><span class="n">٣١</span> الأجر والضمان لا يجتمعان</h2>
-<div class="qs qs-meta">ص ٢٢</div>
+<a id="p22"></a>
+<h2 id="h32" class="rule"><span class="n">٣١</span> الأجر والضمان لا يجتمعان</h2>
 <div class="side">(الأحناف)</div>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>الأجر:</b><p>بدل المنفعة عن مدة ما.</p></div><div class="term"><b>الضمان:</b><p>ضمان الشيء: إعطاء مثله إن كان مثليًا أو قيمته إن كان قيمة.</p></div></div>
@@ -802,8 +775,7 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>أمثلة:</h3>
 <div class="exl"><div class="exr"><span>شخص استأجر سيارة فهلكت بلا تعدٍ.</span><span class="arrow">←</span><span class="res">فلا يضمن المستأجر إلا الأجرة</span></div><div class="exr"><span>فإذا انتهت مدة الإستجارة وهلكت</span><span class="arrow">←</span><span class="res">فعليه الضمان وليس عليه أجرة (الأجرة والضمان لا يجتمعان).</span></div></div>
 </div>
-<h2 id="h33"><span class="n">٣٢</span> الجواز الشرعي ينافي الضمان</h2>
-<div class="qs qs-meta">ص ٢٢–٢٣</div>
+<h2 id="h33" class="rule"><span class="n">٣٢</span> الجواز الشرعي ينافي الضمان</h2>
 <div class="side">(المطلق)</div>
 <div class="qs qs-core"><h3>معنى القاعدة:</h3>
 <p class="core">إذا تصرف إنسان في شيء أقره الشارع عليه وحدث إتلاف فإن هذا الإتلاف لا يضمن.</p>
@@ -814,9 +786,8 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>أمثلة:</h3>
 <div class="exl"><div class="exr"><span>رجل حفر بئرًا في أرضه. فدخل رجل ووقع في البئر فمات</span><span class="arrow">←</span><span class="res">قالوا صاحب البئر لا يضمن لأن الجواز الشرعي لا ضمان فيه.</span></div><div class="exr"><span>رجل أباح لضيفه أن يأكل طعامًا فأكله</span><span class="arrow">←</span><span class="res">فلا يضمن لأنه مأذون له في ذلك شرعًا.</span></div></div>
 </div>
-<div class="pg" id="p23"><span>23</span></div>
+<a id="p23"></a>
 <h2 id="h34">الأجر والضمان لا يجتمعان</h2>
-<div class="qs qs-meta">ص ٢٣–٢٤</div>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">هذه قاعدة مذهبية تفرد واختص بها مذهب الأحناف دون الجمهور، وذلك لما في القاعدة من إشكالات في التطبيق، ستتضح عند ذكر الأمثلة:</p>
 <p class="core">معنى القاعدة: أن دفع أجرة مقابل عين منتفع بها، وضمانها في نفس الوقت إن تلف، لا يثبتان في ذمة واحدة. لأن الضمان يقتضي التملك والمالك لا أجرة عليه. ودفع الأجرة يقتضي عدم التمليك.</p>
@@ -843,9 +814,8 @@ mark{color:inherit}
 <div class="qs qs-quotes"><h3>أقوال العلماء</h3>
 <blockquote><cite>قال العلماء:</cite><p>الجواز الشرعي المطلق ينافي الضمان. لأنه إذا كان مقيدًا بالضرورة فالضرورة أباحت للمشرف على الموت أن يأكل من طعام غيره الزائد. (لكن يضمن).</p></blockquote>
 </div>
-<div class="pg" id="p24"><span>24</span></div>
-<h2 id="h35"><span class="n">٣٣</span> إذا اجتمع المباشر والمتسبب يضاف الحكم إلى المباشر</h2>
-<div class="qs qs-meta">ص ٢٤–٢٥</div>
+<a id="p24"></a>
+<h2 id="h35" class="rule"><span class="n">٣٣</span> إذا اجتمع المباشر والمتسبب يضاف الحكم إلى المباشر</h2>
 <div class="qs qs-core"><h3>معنى القاعدة:</h3>
 <p class="core">إذا اجتمع المباشر لفعل والمتسبب يضاف الحكم للمباشر لأن المباشر هو العلة المؤثرة. والأصل أن الأحكام تضاف إلى عللها، ولا تضاف الأحكام إلى أسبابها الموصلة إليها. لأن الأول أقوى وأقرب.</p>
 </div>
@@ -861,9 +831,8 @@ mark{color:inherit}
 <div class="qs qs-quotes"><h3>أقوال العلماء</h3>
 <blockquote><cite>قال الفقهاء:</cite><p>الإضافة إلى المباشر حقيقة، وإلى المسبب مجازًا.</p></blockquote>
 </div>
-<div class="pg" id="p25"><span>25</span></div>
-<h2 id="h36"><span class="n">٣٤</span> المتسبب لا يضمن إلا بالتعمد</h2>
-<div class="qs qs-meta">ص ٢٥–٢٦</div>
+<a id="p25"></a>
+<h2 id="h36" class="rule"><span class="n">٣٤</span> المتسبب لا يضمن إلا بالتعمد</h2>
 <div class="side">(بالتعدي)</div>
 <div class="qs qs-core"><h3>معنى القاعدة:</h3>
 <p class="core">أن يفعل في ملك غيره ما لا يحق له. مما يؤدي إلى تلف، فهو لا يضمن إلا إذا كان متعمدًا.</p>
@@ -878,9 +847,8 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>مثال:</h3>
 <div class="exl"><div class="exr"><span>قطع حبل قنديل معلق يكون سبب سقوطه وانكساره،</span><span class="arrow">←</span><span class="res">فيكون أتلف الحبل مباشرة وكسر القنديل تسببًا.</span></div><div class="exr"><span>رمى بالبندقية قصد إخافة الدابة فقط.</span><span class="arrow">←</span><span class="res">فيضمن ما ترتب عن ذلك من تلف في الدابة أو بها ولو لم يقصد ذلك.</span></div></div>
 </div>
-<div class="pg" id="p26"><span>26</span></div>
-<h2 id="h37"><span class="n">٣٥</span> تبدل سبب الملك قائم مقام تبدل الذات</h2>
-<div class="qs qs-meta">ص ٢٦</div>
+<a id="p26"></a>
+<h2 id="h37" class="rule"><span class="n">٣٥</span> تبدل سبب الملك قائم مقام تبدل الذات</h2>
 <div class="side">(والحكم)</div>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">إذا تبدل سبب تملك شيء فإن ذلك الشيء يعتبر متبدلًا حكمًا. (وإن لم يتبدل هو حقيقة).</p>
@@ -894,8 +862,7 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>التغير الحقيقي والحكمي:</h3>
 <div class="exl"><div class="exr"><span>انقلاب العين النجسة إلى أخرى</span><span class="arrow">←</span><span class="res">انقلاب الخل خمرًا.</span></div><div class="exr"><span>انقطاع الحول في الزكاة بالمبادلة. تبادل شخصان ما يملكان مما تجب فيه الزكاة.</span><span class="arrow">←</span><span class="res">فكل واحد منهما يبدأ حولًا جديدًا بسبب تبدل الملك.</span></div></div>
 </div>
-<h2 id="h38"><span class="n">٣٦</span> من استعجل الشيء قبل أوانه عوقب بحرمانه</h2>
-<div class="qs qs-meta">ص ٢٦–٢٧</div>
+<h2 id="h38" class="rule"><span class="n">٣٦</span> من استعجل الشيء قبل أوانه عوقب بحرمانه</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <div class="side">المعاملة بنقيض القصد.</div>
 <p class="core">القاعدة لها صلة وطيدة بقاعدة (سد الذرائع)</p>
@@ -912,9 +879,8 @@ mark{color:inherit}
 <div class="qs qs-quotes"><h3>أقوال العلماء</h3>
 <blockquote><cite>قال الإمام السيوطي:</cite><p>الصور الخارجة من القاعدة أكثر من الداخلة. من إستعجل الشيء قبل أوانه ولم تكن المصلحة في ثبوته</p></blockquote>
 </div>
-<div class="pg" id="p27"><span>27</span></div>
-<h2 id="h39"><span class="n">٣٧</span> من سعى في نقض ما تم من جهته فسعيه مردود عليه</h2>
-<div class="qs qs-meta">ص ٢٧–٢٨</div>
+<a id="p27"></a>
+<h2 id="h39" class="rule"><span class="n">٣٧</span> من سعى في نقض ما تم من جهته فسعيه مردود عليه</h2>
 <div class="qs qs-core"><h3>معنى القاعدة:</h3>
 <p class="core">من أبرم شيئا ثم أراد إبطاله ونقضه فإن سعيه هذا لا يتم ولا يؤثر. لأن سعيه الجديد يتناقض مع أتمّه وأنجزه. والتناقض يمنع سماع الدعوة.</p>
 </div>
@@ -927,9 +893,8 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>أمثلة:</h3>
 <div class="exl"><div class="exr"><span>شخص أقر بأن لاحق له في ذمة فلان، ثم عاد وادعى أن له في ذمته حق (مبلغ)،</span><span class="arrow">←</span><span class="res">فلا تسمع دعواه. (إلا أن يبين ثبوت هذا الحق بعد إقراره).</span></div><div class="exr"><span>لو أقر إنسان بشيء ثم أدعى الخطأ في الإقرار، وأراد الرجوع على إقراره السابق</span><span class="arrow">←</span><span class="res">فلا يُسمع منه (لأن تضارب وتناقض الكلام يمنع سماع الدعوة).</span></div><div class="exr"><span>لو بادر إنسان إلى اقتسام التركة بين الورثة، فلما انتهى قال: المقسوم مالي، وليس مال الميت.</span><span class="arrow">←</span><span class="res">لا يسمع إليه. لأن إقدامه على التقسيم دال على نقيض قوله.</span></div></div>
 </div>
-<div class="pg" id="p28"><span>28</span></div>
-<h2 id="h40"><span class="n">٣٨</span> إذا اجتمع الحلال والحرام، غُلّب الحرام</h2>
-<div class="qs qs-meta">ص ٢٨–٢٩</div>
+<a id="p28"></a>
+<h2 id="h40" class="rule"><span class="n">٣٨</span> إذا اجتمع الحلال والحرام، غُلّب الحرام</h2>
 <div class="side">(المباح)</div>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">إختلاط الحلال والحرام من أسباب الإشتباه، وتركه من باب ترك الشبهات.</p>
@@ -953,9 +918,8 @@ mark{color:inherit}
 <div class="qs qs-list"><h3>ظوابط القاعدة:</h3>
 <ul class="lst"><li>العجز عن إزالة الإشتباه</li><li>تساوي الحل والحرمة</li><li>أن يكون الأمر متعلق بالمباح لا الواجب</li><li>أن يكون الحرام كثيرًا وغالبًا</li><li>أن يكون الإختلاط ممتزجًا غير متميز.</li></ul>
 </div>
-<div class="pg" id="p29"><span>29</span></div>
-<h2 id="h41"><span class="n">٣٩</span> الأصل في الأبضاع التحريم</h2>
-<div class="qs qs-meta">ص ٢٩–٣٠</div>
+<a id="p29"></a>
+<h2 id="h41" class="rule"><span class="n">٣٩</span> الأصل في الأبضاع التحريم</h2>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>البُضع</b><p>: الفرج</p></div></div>
 </div>
@@ -975,9 +939,8 @@ mark{color:inherit}
 <div class="qs qs-list"><h3>إستثناء:</h3>
 <ul class="lst"><li>إختلاط محرمة بنسوة غير محصورات (كثيرة). رُخص له كي لا ينسد عليه باب النكاح.</li></ul>
 </div>
-<div class="pg" id="p30"><span>30</span></div>
-<h2 id="h42"><span class="n">٤٠</span> الأصل في الأشياء الإباحة</h2>
-<div class="qs qs-meta">ص ٣٠–٣١</div>
+<a id="p30"></a>
+<h2 id="h42" class="rule"><span class="n">٤٠</span> الأصل في الأشياء الإباحة</h2>
 <div class="qs qs-ev"><h3>الدليل:</h3>
 <ul class="ev"><li class="eva"><span class="src">قوله تعالى</span><span class="q"><span class="ayah">﴿هو الذي خلق لكم ما في الأرض جميعًا﴾</span>. بمعنى إمتن عليكم والله لا يمتن على عبده بالحرام.</span></li><li class="evh"><span class="src">قوله (ص):</span><span class="q"><span class="hadith">«الحلال ما أحل الله في كتابه، والحرام ما حرم الله في كتابه وما سكت عنه فهو معفو عنه»</span>. كان هذا جوابه (ص) لما سُئل عن السمن والجبن والفراء.</span></li></ul>
 </div>
@@ -990,9 +953,8 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>تطبيقات القاعدة:</h3>
 <div class="exl"><div class="exr"><span>حيوان مشكل أمره كالزرافة:</span><span class="arrow">←</span><span class="res">قال السبكي: المختار أكله (خلاف) لأن الأصل الإباحة وليس لها ناب كاسر فلا تشملها أدلة التحريم.</span></div></div>
 </div>
-<div class="pg" id="p31"><span>31</span></div>
-<h2 id="h43"><span class="n">٤١</span> الخروج من الخلاف مستحب</h2>
-<div class="qs qs-meta">ص ٣١–٣٢</div>
+<a id="p31"></a>
+<h2 id="h43" class="rule"><span class="n">٤١</span> الخروج من الخلاف مستحب</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">منهم من قال: معناها الأخذ بالأحوط.</p>
 <div class="side">الأخذ بالأحوط</div>
@@ -1013,9 +975,8 @@ mark{color:inherit}
 <blockquote><cite>قال تاج الدين السبكي:</cite><p>ومن القواعد ما اشتهر في كلام كثير من الأئمة ويكاد يحسبه الفقيه مجمعًا عليه أن الخروج من الخلاف أولى وأفضل.</p></blockquote>
 <blockquote><cite>العز بن عبد السلام:</cite><p>الضابط في هذا أن مأخذ المخالف إن كان في غاية الضعف والبعد من الصواب فلا نظر ولا التفات إليه.</p></blockquote>
 </div>
-<div class="pg" id="p32"><span>32</span></div>
-<h2 id="h44"><span class="n">٤٢</span> الميسور لا يسقط بالمعسور</h2>
-<div class="qs qs-meta">ص ٣٢–٣٣</div>
+<a id="p32"></a>
+<h2 id="h44" class="rule"><span class="n">٤٢</span> الميسور لا يسقط بالمعسور</h2>
 <div class="qs qs-core"><h3>معنى القاعدة:</h3>
 <p class="core">إذا تيسر بعض الشيء وتعسر البعض فافعل ما تيسر. (إن كانت العبادة مما يتجزأ).</p>
 <p class="core">ولا يحق ترك ما تيسر إحتجاجًا بما تعسر</p>
@@ -1036,9 +997,8 @@ mark{color:inherit}
 <div class="side">(أشعري شديد على بن تيمية)</div>
 <blockquote><cite>الجويني أبو المعالي قال:</cite><p>المقدور عليه لا يسقط بسقوط المعجوز عنه.</p></blockquote>
 </div>
-<div class="pg" id="p33"><span>33</span></div>
-<h2 id="h45"><span class="n">٤٣</span> الأصل في المضار التحريم</h2>
-<div class="qs qs-meta">ص ٣٣–٣٤</div>
+<a id="p33"></a>
+<h2 id="h45" class="rule"><span class="n">٤٣</span> الأصل في المضار التحريم</h2>
 <div class="side">(والأصل في المنافع الإباحة)</div>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>الضرر</b><p>: سوء الحال والنقصان في النفس أو البدن.</p></div></div>
@@ -1063,9 +1023,8 @@ mark{color:inherit}
 <blockquote><cite>الغزالي في المستصفى: <span class="side">(المصلحة)</span></cite><p>المحافظة على المقصود الشرعي فللشرع مقاصد، ومقصود الشرع من الخلق خمسة: وهو أن يحفظ عليهم دينهم ونفسهم وعقلهم ونسلهم ومالهم. فكل ما يتضمن حفظ هذه الأصول الخمسة فهو مصلحة. وكل ما يفوت هذه الأصول فهو مفسدة، ودفعها مصلحة.</p></blockquote>
 <blockquote><cite>يقول الشاطبي:</cite><p>فقد اتفقت الأمة بل سائر الملل على أن الشريعة وضعت للمحافظة على الضروريات الخمس: الدين/ النفس/ العقل/ [؟]/ المال</p></blockquote>
 </div>
-<div class="pg" id="p34"><span>34</span></div>
-<h2 id="h46"><span class="n">٤٤</span> الإيثار في القُرَب مكروه وفي غيرها محبوب</h2>
-<div class="qs qs-meta">ص ٣٤–٣٥</div>
+<a id="p34"></a>
+<h2 id="h46" class="rule"><span class="n">٤٤</span> الإيثار في القُرَب مكروه وفي غيرها محبوب</h2>
 <div class="qs qs-core"><h3>معنى القاعدة:</h3>
 <p class="core">تقديم غيرك على نفسك مكروه في القربات، ومستحب في حظوظ الدنيا والنفس.</p>
 </div>
@@ -1087,9 +1046,8 @@ mark{color:inherit}
 <blockquote><cite>قال النووي:</cite><p>الإيثار بالقرب مكروه أو خلاف أولى وإنما يستحب في حظوظ النفس وأمور الدنيا.</p></blockquote>
 <blockquote><cite>قال بعض العلماء:</cite><p>الإيثار بالقرب على نوعين: الأول: القرب الواجبة هذه لا يجوز الإيثار بها أبدًا. الثاني: المستحبة: الأصل لا ينبغي وصرح بعض العلماء بالكراهة، ولكن إذا اقتضت المصلحة ذلك فلا بأس.</p></blockquote>
 </div>
-<div class="pg" id="p35"><span>35</span></div>
-<h2 id="h47"><span class="n">٤٥</span> إذا اجتمع أمران من جنس واحد ولم يختلف مقصودهما دخل أحدهما في الآخر</h2>
-<div class="qs qs-meta">ص ٣٥–٣٦</div>
+<a id="p35"></a>
+<h2 id="h47" class="rule"><span class="n">٤٥</span> إذا اجتمع أمران من جنس واحد ولم يختلف مقصودهما دخل أحدهما في الآخر</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">: إذا وجد سببان مسببهما واحد، ترتب عليهما مسبب واحد. مع أن كل واحد منهما يقتضي مسبب من ذلك النوع.</p>
 </div>
@@ -1106,9 +1064,8 @@ mark{color:inherit}
 <blockquote><cite>بن رجب في القواعد:</cite><p>إذا اجتمعت عبادتان من جنس في وقت واحد ليست إحداهما مفعولة على جهة القضاء، ولا على طريقة التبعية للأخرى في الوقت تداخلت أفعالهما واكتفى فيهما بفعل واحد.</p></blockquote>
 <blockquote><cite>قال الفقهاء:</cite><p>وإن كانت رتبتهما مختلفة دخل الأدنى في منهما الأعلى، وأغنى فعله عن فعل الأدنى وإن كانت مساوية أغنت فعل أحدهما عن غير.</p></blockquote>
 </div>
-<div class="pg" id="p36"><span>36</span></div>
-<h2 id="h48"><span class="n">٤٦</span> يغتفر في البقاء ما لا يغتفر في الإبتداء</h2>
-<div class="qs qs-meta">ص ٣٦–٣٨</div>
+<a id="p36"></a>
+<h2 id="h48" class="rule"><span class="n">٤٦</span> يغتفر في البقاء ما لا يغتفر في الإبتداء</h2>
 <div class="side">(البقاء أسهل من الإبتداء)</div>
 <div class="qs qs-core"><h3>معنى القاعدة.</h3>
 <p class="core">يجوز بقاء ما لا يجوز فعله إبتداءً.</p>
@@ -1130,10 +1087,9 @@ mark{color:inherit}
 <blockquote><cite>قال بن القيم:</cite><p>الذهول عن نية العبادة يُنافي</p></blockquote>
 <blockquote><cite>قال الشاطبي:</cite><p>ألا تراهم يقولون <span class="side">(المالكية)</span> كل نكاح فاسد أختلف فيه فإنه يثبت به الميراث، ويفتقر إلى فسخه إلى طلاق. وإذا دخل مع الإمام في الركوع وكبر للركوع ناسيًا تكبيرة الإحرام فإنه يتمادى مع الإمام مراعاة لقول من قال أن تكبيرة الركوع تجزئ عن تكبيرة الإحرام.</p></blockquote>
 </div>
-<div class="pg" id="p37"><span>37</span></div>
-<div class="pg" id="p38"><span>38</span></div>
-<h2 id="h49"><span class="n">٤٧</span> المواعيد بصورة التعاليق تكون لازمة</h2>
-<div class="qs qs-meta">ص ٣٨</div>
+<a id="p37"></a>
+<a id="p38"></a>
+<h2 id="h49" class="rule"><span class="n">٤٧</span> المواعيد بصورة التعاليق تكون لازمة</h2>
 <div class="side">(هي قاعدة في الوعود)</div>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">الأصل في الوعد أنه لا يلزم صاحبه قضاء، (لا يقاضى ولا يحاكم) وإنما كان الوفاء به مطلوبٌ ديانة.</p>
@@ -1149,8 +1105,7 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>أمثلة:</h3>
 <div class="exl"><div class="side">(التعليق)</div><div class="exr"><span>أن يقول بع سلعتك من فلان (فإن لم يدفع هو الثمن)، دفعت أنا</span><span class="arrow">←</span><span class="res">إذا ماطل أو لم يدفع لزم على الواعد أداء الثمن بناء على وعده المعلق.</span></div><div class="exr one"><span>مثال: اهدم بيتك وأنا أعطيك المال / أخطب وأنا أزوجك.</span></div><div class="exr one"><span>أدخله في سبب لما يترتب عليه من الخسائر.</span></div></div>
 </div>
-<h2 id="h50"><span class="n">٤٨</span> المعلق بالشرط يجب ثبوته عند ثبوت الشرط</h2>
-<div class="qs qs-meta">ص ٣٨–٣٩</div>
+<h2 id="h50" class="rule"><span class="n">٤٨</span> المعلق بالشرط يجب ثبوته عند ثبوت الشرط</h2>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>التعليق</b><p>: ربط حصول شيء بحصول شيء آخر.</p></div></div>
 </div>
@@ -1178,9 +1133,8 @@ mark{color:inherit}
 <blockquote><cite>الزركشي قال:</cite><p>ما كان تمليكًا محضًا لا يدخل التعليق فيه قطعًا كالبيع لقوله (ص) <span class="hadith">«لا يحل مال امرئ مسلم إلا عن طيب نفس منه»</span> ولا يتحقق الطيب بالتعليق.</p></blockquote>
 <blockquote><cite>ذهب بن تيمية وتلميذه ورواية عن أحمد:</cite><p>إلى جواز تعليق العقود بالشروط بما فيها عقود المعاوضات المالية. إذا كان في ذلك مصلحة للناس ولم يكن ذلك متضمنًا لما نهى الله عنه ورسوله. لأن الأصل في الشروط كالعقود (الجواز).</p></blockquote>
 </div>
-<div class="pg" id="p39"><span>39</span></div>
-<h2 id="h51"><span class="n">٤٩</span> الوصف في الحاضر لغو، وفي الغائب معتبر</h2>
-<div class="qs qs-meta">ص ٣٩–٤٠</div>
+<a id="p39"></a>
+<h2 id="h51" class="rule"><span class="n">٤٩</span> الوصف في الحاضر لغو، وفي الغائب معتبر</h2>
 <div class="qs qs-core"><h3>معنى القاعدة:</h3>
 <p class="core">إذا كان موضوع العقد (الذي تم العقد من أجله) حاضرًا موجودًا في مجلس العقد، ومشارًا إليه، فقد حصل تعريفه بالإشارة إليه لما فيه الكفاية من التعريف، فلا حاجة لتعريفه بالوصف. (أحمر - قصير - جميل ...)</p>
 </div>
@@ -1193,9 +1147,8 @@ mark{color:inherit}
 <div class="qs qs-list"><h3>صحة القاعدة:</h3>
 <ul class="lst"><li>لا يصح إلا إذا كان المشار إليه من جنس المسمى الموصوف</li><li><span class="side">(عدم صحتها)</span> <span class="lbl b">مثاله</span>: كأن يقول: بعتك هذا الحصان وهو بقرة ← جمهور الفقهاء: أنه لا يتم. في هذه الحالة لا ينعقد البيع، ولا عبرة بالإشارة.</li><li>مثال آخر: باعه زجاج على أنه ياقوت. فمع كون المبيع موجودًا مشارًا إليه عُدَّ من التدليس. لأن المشار إليه ليس من جنس المسمى. (فيه غرر وتدليس)</li></ul>
 </div>
-<div class="pg" id="p40"><span>40</span></div>
-<h2 id="h52"><span class="n">٥٠</span> الأكثر حكم الكل</h2>
-<div class="qs qs-meta">ص ٤٠–٤١</div>
+<a id="p40"></a>
+<h2 id="h52" class="rule"><span class="n">٥٠</span> الأكثر حكم الكل</h2>
 <div class="side">(في الأمور المحرمة لغيرها لا لذاتها)</div>
 <div class="qs qs-list"><h3>من صيغ القاعدة:</h3>
 <ul class="lst"><li>الأكثر ينزل منزلة الكمال</li><li>الأقل يتبع الأكثر.</li><li class="sd">الأحناف ← الأقل تبع للأكثر</li></ul>
@@ -1213,9 +1166,8 @@ mark{color:inherit}
 <blockquote><cite>قال بن الجوزي في المنهاج:</cite><p>ذكر القاعدة في مسألة جواز الأكل من مال الحرام قال إن كان الأكثر هو الحرام حرم والا فلا. إقامة للأكثر مقام الكل.</p></blockquote>
 <blockquote><cite>قال العلماء:</cite><p>القدر الواجب في زكاة الزروع. قالوا: لو سُقي بماء السماء في بعض الأوقات وفي بعضها بآليات. فإن كان الأكثر ماء السماء ففيه العشر وإن كان الأكثر بالآليات فنصف العشر.</p></blockquote>
 </div>
-<div class="pg" id="p41"><span>41</span></div>
-<h2 id="h53"><span class="n">٥١</span> المجهول في الشريعة كالمعدوم والمعجوز عنه</h2>
-<div class="qs qs-meta">ص ٤١–٤٢</div>
+<a id="p41"></a>
+<h2 id="h53" class="rule"><span class="n">٥١</span> المجهول في الشريعة كالمعدوم والمعجوز عنه</h2>
 <div class="side">(لها علاقة برفع الحرج)</div>
 <div class="qs qs-core"><h3>معنى القاعدة:</h3>
 <p class="core">أن الذي يجهله أو يعجز عن معرفته فهو بمنزلة المعدوم في الشريعة. متى يُئس من الوقوف عن شيء أو شق الوقوف عليه، فلرفع الحرج والمشقة عن الناس جعله الشارع في حكم المعدوم والمعجوز عنه.</p>
@@ -1233,9 +1185,8 @@ mark{color:inherit}
 <div class="qs qs-quotes"><h3>أقوال العلماء</h3>
 <blockquote><cite>قال بن تيمية:</cite><p>الله تعالى إذا أمرنا بأمر كان ذلك مشروطًا بالقدرة والتمكن من العمل به، فما عجز عن معرفته أو العمل به سقط عنا.</p></blockquote>
 </div>
-<div class="pg" id="p42"><span>42</span></div>
-<h2 id="h54"><span class="n">٥٢</span> إذا تعذر الأصل يصار إلى البدل</h2>
-<div class="qs qs-meta">ص ٤٢–٤٣</div>
+<a id="p42"></a>
+<h2 id="h54" class="rule"><span class="n">٥٢</span> إذا تعذر الأصل يصار إلى البدل</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">العبادة نوعان: إذا فاتت لا يشرع لها بدل وأخرى إذا فاتت يشرع لها بدل.</p>
 <p class="core">من انتقل إلى البدل وهو قادر على الأصل لم تجزئه.</p>
@@ -1253,9 +1204,8 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>أمثلة المسألة</h3>
 <div class="exl"><div class="exr"><span>مثال الأول: انتقال من إطعام إلى الصيام (الكفارات)</span><span class="arrow">←</span><span class="res">قال الفقهاء هذا انتقال رخصة. بدليل أن المكلف قد يقدر عليه بنوع من التكلف (يقترض المال من غيره). فلا يلزمه الرجوع للأصل.</span></div><div class="exr"><span>مثال الثاني: انتقال من الماء إلى الصعيد انتقال ضرورة،</span><span class="arrow">←</span><span class="res">فإذا وجد الماء وقدر عليه أثناء الصلاة وجب الانتقال إليه.</span></div></div>
 </div>
-<div class="pg" id="p43"><span>43</span></div>
-<h2 id="h55"><span class="n">٥٣</span> الشروط في باب المأمورات لا تسقط بالجهل والنسيان وفي باب التروك تسقط بهما</h2>
-<div class="qs qs-meta">ص ٤٣–٤٤</div>
+<a id="p43"></a>
+<h2 id="h55" class="rule"><span class="n">٥٣</span> الشروط في باب المأمورات لا تسقط بالجهل والنسيان وفي باب التروك تسقط بهما</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">قاعدة أصولية عظيمة جدا.</p>
 <p class="core">الشريعة تنقسم إلى مأمورات (الواجب والمستحب) ومنهيات (الحرام - المكروه).</p>
@@ -1273,9 +1223,8 @@ mark{color:inherit}
 <div class="qs qs-quotes"><h3>أقوال العلماء</h3>
 <blockquote><cite>قال العلماء:</cite><p>باب المأمورات أعظم عند الله من باب التروك.</p></blockquote>
 </div>
-<div class="pg" id="p44"><span>44</span></div>
-<h2 id="h56"><span class="n">٥٣</span> الشروط في باب المأمورات لا تسقط بالجهل والنسيان وفي باب التروك تسقط بهما</h2>
-<div class="qs qs-meta">ص ٤٤–٤٦</div>
+<a id="p44"></a>
+<h2 id="h56" class="rule"><span class="n">٥٣</span> الشروط في باب المأمورات لا تسقط بالجهل والنسيان وفي باب التروك تسقط بهما</h2>
 <div class="qs qs-terms"><h3>الشروط نوعان:</h3>
 <div class="terms"><div class="term"><b>1- شروط وجوب:</b><p>وهو ما لا يجب الفعل إلا به ويصح بدونه. <span class="lbl b">مثاله ←</span> شرط المحرم للمرأة في الحج. لا يجب عليها الحج إلا بمحرم. وإن حجت بلا محرم صح مع الإثم. <span class="side">(وهذا ليس الشرط المراد في القاعدة).</span></p></div><div class="term"><b>2- شروط صحة:</b><p>وهو ما لا يصح الفعل إلا به. <span class="lbl b">مثاله ←</span> الطهارة للصلاة وكذلك استقبال القبلة وستر العورة..</p></div></div>
 </div>
@@ -1300,10 +1249,9 @@ mark{color:inherit}
 <p class="core">وشروط الصحة نوعان: ① - معدومة وأمر المكلف بإيجادها فهذه هي المأمورات. ② - شروط أمر المكلف بعدم التلبس بها (اجتنابها) وهي التروك.</p>
 <p class="core">مثال الأول: الوضوء. والثاني النجاسة.</p>
 </div>
-<div class="pg" id="p45"><span>45</span></div>
-<div class="pg" id="p46"><span>46</span></div>
-<h2 id="h57"><span class="n">٥٤</span> لا واجب مع العجز ولا محرم مع الضرورة</h2>
-<div class="qs qs-meta">ص ٤٦–٤٧</div>
+<a id="p45"></a>
+<a id="p46"></a>
+<h2 id="h57" class="rule"><span class="n">٥٤</span> لا واجب مع العجز ولا محرم مع الضرورة</h2>
 <div class="qs qs-list"><h3>من صيغة القاعدة:</h3>
 <ul class="lst"><li>لا واجب بلا اقتدار ولا محرم مع الاضطرار</li></ul>
 </div>
@@ -1323,9 +1271,8 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>أمثلة:</h3>
 <div class="exl"><div class="exr"><span>عجز عن القيام في الفرض</span><span class="arrow">←</span><span class="res">صلى قاعدا...</span></div><div class="exr"><span>~ الطهارة المائية</span><span class="arrow">←</span><span class="res">انتقل للتراب...</span></div><div class="exr"><span>من فروعات القاعدة: <span class="side">(ابن تيمية وتلاميذه)</span> المنفرد إذا لم يجد فرجة في الصف</span><span class="arrow">←</span><span class="res">يصلي خلف الصف منفردا وصلاته تصح.</span></div></div>
 </div>
-<div class="pg" id="p47"><span>47</span></div>
-<h2 id="h58"><span class="n">٥٥</span> من أتلف شيئا لينتفع به ضمنه، ومن أتلفه ليدفع ضرره عنه لم يضمنه</h2>
-<div class="qs qs-meta">ص ٤٧–٤٨</div>
+<a id="p47"></a>
+<h2 id="h58" class="rule"><span class="n">٥٥</span> من أتلف شيئا لينتفع به ضمنه، ومن أتلفه ليدفع ضرره عنه لم يضمنه</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">القاعدة من كلام بن رجب.</p>
 <p class="core">من أتلف شيئا فهو لا يخلو من حالتين إما لضرورة أو لغير ضرورة.</p>
@@ -1341,9 +1288,8 @@ mark{color:inherit}
 <p class="core">قال أهل العلم كيف نجمع بين هذا وقوله تعالى: <span class="ayah">﴿أو به أذا من رأسه ففدية من صيام أو صدقة أو نسك﴾</span>؟</p>
 <p class="core">قال الفقهاء: الذي كان يضره هو القمل لا الشعر فلما أزال الشعر انتفع به. كي يزول القمل فلزمته الفدية.</p>
 </div>
-<div class="pg" id="p48"><span>48</span></div>
-<h2 id="h59"><span class="n">٥٦</span> لا يضمن الأمين تلف العين إلا بالتعدي والتفريط</h2>
-<div class="qs qs-meta">ص ٤٨–٤٩</div>
+<a id="p48"></a>
+<h2 id="h59" class="rule"><span class="n">٥٦</span> لا يضمن الأمين تلف العين إلا بالتعدي والتفريط</h2>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>الأمين: قال الفقهاء:</b><p>كل من حصل مال غيره في يده بإذنه فهو أمين.</p></div><div class="term"><b>التعدي:</b><p>فعل ما لا يجوز من التصرفات.</p></div><div class="term"><b>التفريط:</b><p>ترك ما يجب من الحفظ.</p></div></div>
 </div>
@@ -1359,9 +1305,8 @@ mark{color:inherit}
 <div class="side">* مالكية المغرب والعراق والمسائل التي اختلفوا فيها.</div>
 <div class="side">* الولد من السفاح هل يثبت له النسب وهل يرث.</div>
 </div>
-<div class="pg" id="p49"><span>49</span></div>
-<h2 id="h60"><span class="n">٥٧</span> الأصل في الصفات العارضة العدم</h2>
-<div class="qs qs-meta">ص ٤٩</div>
+<a id="p49"></a>
+<h2 id="h60" class="rule"><span class="n">٥٧</span> الأصل في الصفات العارضة العدم</h2>
 <div class="qs qs-terms"><h3>الصفات بالنسبة للوجود والعدم قسمان:</h3>
 <div class="terms"><div class="term"><b>①</b><p>التي يكون وجودها في الشيء طارئًا وعارضًا؛ بمعنى أن الشيء بطبيعته يكون خاليا منها (ليست فيه). وهذه هي الصفات العارضة والأصل فيها العدم. كسائر العقود والأفعال.</p></div><div class="term"><b>②</b><p>الصفات التي يكون وجودها في الشيء مقارنًا لوجوده، يعني. مشتمل عليها بطبيعته، وتسمى الصفات الأصلية والأصل فيها البقاء والوجود حتى يثبت عكس ذلك.</p></div></div>
 </div>
@@ -1375,8 +1320,7 @@ mark{color:inherit}
 <blockquote><cite>بن تيمية:</cite><p>لما سئل عن الدم قال الأصل دم الحيض أما الاستحاضة فهي عارضة.</p></blockquote>
 <blockquote><cite>الفقهاء:</cite><p>غالبا إذا ذكروا هذه القاعدة يستخدمون لفظ الأمور بدل الصفات. لأن القاعدة لا تقتصر على الصفات <span class="side">(الجنون المرض)</span> بل تشمل الأمور المستقلة كالعقود وغيرها.</p></blockquote>
 </div>
-<h2 id="h61"><span class="n">٥٨</span> القديم يترك على قدمه</h2>
-<div class="qs qs-meta">ص ٤٩–٥٠</div>
+<h2 id="h61" class="rule"><span class="n">٥٨</span> القديم يترك على قدمه</h2>
 <div class="side">(القديم على قدمه)</div>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>القديم:</b><p>ما لا يُعرف متى وُجد ولا كيف وجد.</p></div></div>
@@ -1396,9 +1340,8 @@ mark{color:inherit}
 <div class="qs qs-list"><h3>القديم المخالف للشرع.</h3>
 <ul class="lst"><li>هذا لا اعتبار به.</li></ul>
 </div>
-<div class="pg" id="p50"><span>50</span></div>
-<h2 id="h62"><span class="n">٥٩</span> الضرر لا يكون قديما</h2>
-<div class="qs qs-meta">ص ٥٠–٥١</div>
+<a id="p50"></a>
+<h2 id="h62" class="rule"><span class="n">٥٩</span> الضرر لا يكون قديما</h2>
 <div class="side">(تقيد للقاعدة السابقة)</div>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">الضرر يُرفع ولا يشفع له تقدمه.</p>
@@ -1416,9 +1359,8 @@ mark{color:inherit}
 <div class="qs qs-core"><h3>خلاصة:</h3>
 <p class="core">الضرر العام لا يشفع له قدمه سواء كان فاحشا أو بسيطا. والضرر الخاص يشفع له قدمه إن كان بسيطا ولا يشفع له قدمه إن كان فاحشا.</p>
 </div>
-<div class="pg" id="p51"><span>51</span></div>
-<h2 id="h63"><span class="n">٦٠</span> ما ثبت بيقين لا يرتفع إلا بيقين</h2>
-<div class="qs qs-meta">ص ٥١–٥٢</div>
+<a id="p51"></a>
+<h2 id="h63" class="rule"><span class="n">٦٠</span> ما ثبت بيقين لا يرتفع إلا بيقين</h2>
 <div class="qs qs-core"><h3>معنى القاعدة:</h3>
 <p class="core">الأمر المتيقن ثبوته لا يرتفع إلا بدليل قاطع ولا يُحكم بزواله بمجرد الشك.</p>
 </div>
@@ -1434,9 +1376,8 @@ mark{color:inherit}
 <blockquote><cite>قال عبد الرحيم العراقي:</cite><p>ما ذهب إليه مالك راجح لأنه احتاط للصلاة وهي مقصد (منتصرا لقول مالك وهو شافعي). وألغى الشك في السبب المبرئ للذمة وغيره احتاط للطهارة وهي وسيلة. وألغى الشك في الحدث الناقض لها والاحتياط للمقاصد أولى من الاحتياط للوسائل. (أورده الحافظ في الفتح).</p></blockquote>
 <blockquote><cite>بن حجر:</cite><p>وجوابه من حيث النظر قوي لكنه مغاير لمدلول الحديث لأنه (ﷺ) أمر بعدم الانصراف إلى أن يتحقق.</p></blockquote>
 </div>
-<div class="pg" id="p52"><span>52</span></div>
-<h2 id="h64"><span class="n">٦١</span> ترك الاستفصال في مقام الاحتمال ينزل منزلة العموم من المقال</h2>
-<div class="qs qs-meta">ص ٥٢–٥٣</div>
+<a id="p52"></a>
+<h2 id="h64" class="rule"><span class="n">٦١</span> ترك الاستفصال في مقام الاحتمال ينزل منزلة العموم من المقال</h2>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>العموم:</b><p>في بعض الأحيان يستفاد من غير الألفاظ العامة قد تكون قرائن تنزل منزلة العموم، ومن هذه القرائن ترك الاستفصال في مقام الاحتمال.</p></div></div>
 </div>
@@ -1451,9 +1392,8 @@ mark{color:inherit}
 <blockquote><cite>بن تيمية قال:</cite><p>النبي (ﷺ) سئل عن فأرة وقعت في سمن قال ألقوها وما حولها وكلوا سمنكم. قال أجابهم (ﷺ) جوابا عاما ولم يستفصلهم أكان السمن جامدا أو مائعا رد على من قال هذا فقط إن كان السمن جامدا.</p></blockquote>
 <div class="side">- مراجعة الأقوال في مسألة السمن.</div>
 </div>
-<div class="pg" id="p53"><span>53</span></div>
-<h2 id="h65"><span class="n">٦٢</span> إنما تعتبر العادة إذا اطردت أو غلبت</h2>
-<div class="qs qs-meta">ص ٥٣–٥٤</div>
+<a id="p53"></a>
+<h2 id="h65" class="rule"><span class="n">٦٢</span> إنما تعتبر العادة إذا اطردت أو غلبت</h2>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>المطردة:</b><p>المستمرة.</p></div><div class="term"><b>الغالبة:</b><p>لا تتخلف إلا في بعض الأحيان.</p></div><div class="term"><b>العادة المعتبرة:</b><p>هي التي لا تتخلف فإن تخلفت أحيانا فلا تتخلف كثيرا. <span class="side">(إلا قليلا)</span></p></div></div>
 </div>
@@ -1467,9 +1407,8 @@ mark{color:inherit}
 <div class="qs qs-quotes"><h3>أقوال العلماء</h3>
 <blockquote><cite>قال بعضهم:</cite><p>تعتبر العادة إذا اطردت فإذا اضطربت فلا.</p></blockquote>
 </div>
-<div class="pg" id="p54"><span>54</span></div>
-<h2 id="h66"><span class="n">٦٣</span> المعروف عرفا كالمشروط شرطا</h2>
-<div class="qs qs-meta">ص ٥٤–٥٥</div>
+<a id="p54"></a>
+<h2 id="h66" class="rule"><span class="n">٦٣</span> المعروف عرفا كالمشروط شرطا</h2>
 <div class="qs qs-list"><h3>من صيغ القاعدة:</h3>
 <ul class="lst"><li>الثابت بالعرف كالثابت بدليل شرعي: ([؟]).</li></ul>
 </div>
@@ -1482,9 +1421,8 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>أمثلة:</h3>
 <div class="exl"><div class="exr"><span>إذا عقد رجل على امرأة وخلا بها لا يجوز أن يجامعها وإن كانت قد صارت حلالا له بعد العقد</span><span class="arrow">←</span><span class="res">ولكن العرف السائد في بلاد المسلمين أنه لا يبني بها إلا بعد موافقة الولي والإشهار بين الناس.</span></div><div class="exr one"><span>توابع العقود التي لا ذكر لها صريح في العقود تحمل على عرف كل بلد. (السيارة دخل فيها المفاتيح العجلة الاحتياطية...) (من وكل شخص بشراء لحم أو خبز ولم يفصل فعليه أن يحضر المتعارف عليه في ذلك البلد لأنه يقيد بنوع اللحم والخبز المعتاد أكله فإن اشترى غير المعتاد لا يلزمه).</span></div><div class="exr"><span>استأجر دابة أو سيارة للحمل وأخرج له ما لا يطيقه الدابة أو السيارة</span><span class="arrow">←</span><span class="res">فلا يحمله.</span></div><div class="exr"><span>من الأمثلة أيضا: السمسرة التي يأخذها الوسيط بين البائع والمشتري</span><span class="arrow">←</span><span class="res">فعند الاختلاف على الثمن إن لم يصرح به نرجع إلى عرف الناس في ذلك.</span></div><div class="exr"><span>الزوجة تتصرف في متاع البيت (الصدقة - البيع - الإسقاط...) دون إذنه.</span><span class="arrow">←</span><span class="res">فإن قيل كيف تتصرف فيما ليس ملكها، يقال المعروف عرفا كالمشروط شرطا.</span></div></div>
 </div>
-<div class="pg" id="p55"><span>55</span></div>
-<h2 id="h67"><span class="n">٦٤</span> إعمال الكلام أولى من إهماله</h2>
-<div class="qs qs-meta">ص ٥٥</div>
+<a id="p55"></a>
+<h2 id="h67" class="rule"><span class="n">٦٤</span> إعمال الكلام أولى من إهماله</h2>
 <div class="qs qs-list"><h3>قال بعضهم.</h3>
 <ul class="lst"><li>الأصل في الكلام الإعمال لا الإهمال</li></ul>
 </div>
@@ -1501,8 +1439,7 @@ mark{color:inherit}
 <div class="qs qs-text">
 <div class="side">وما دل على شائع من جنسه بلا شمول ولا تحديد، وهو عام من حيث الدليل وخاص من حيث الإرادة.</div>
 </div>
-<h2 id="h68"><span class="n">٦٥</span> المطلق يجري على إطلاقه ما لم يقم دليل التقييد نصًا أو دلالة</h2>
-<div class="qs qs-meta">ص ٥٥–٥٧</div>
+<h2 id="h68" class="rule"><span class="n">٦٥</span> المطلق يجري على إطلاقه ما لم يقم دليل التقييد نصًا أو دلالة</h2>
 <div class="qs qs-text"><h3>الفرق بين المطلق والعام:</h3>
 
 </div>
@@ -1517,10 +1454,9 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>من تطبيقات القاعدة:</h3>
 <div class="exl"><div class="exr"><span>لو وكل رجل شخصا بشراء فرس فاشترى فرسا أبيض ثم قال له لا أنا أريده أسود</span><span class="arrow">←</span><span class="res">فليس له إلا الأبيض لأنه أطلق في الأول ولم يقيد وهذا <mark class="y">تقييد لفظي</mark> (نصي). أبيض / أسود.</span></div><div class="exr"><span>اشترى لي لحما وجاءه بالسمك مع أن العرف عندهم أن السمك لا يسمى لحمًا في العرف.</span><span class="arrow">←</span><span class="res">فهذا يرده. <mark class="y">والتقييد هنا بالدلالة.</mark></span></div><div class="exr"><span>وكذلك طالب علم بشراء بعض الكتب فأتيته بكتب طب أو هندسة</span><span class="arrow">←</span><span class="res">فهنا يردها لأنه لما أطلق الكتب دل الحال أنه يريد كتب شرعية ← <mark class="y">دلالة حالية:</mark></span></div><div class="exr"><span>شخص ضعيف قال اشتري لي دارا فاشتريت له قصرا،</span><span class="arrow">←</span><span class="res">لا ينفذ هذا الشراء. وإن كان اللفظ مطلقا، لأن حالته تبين أن ما أراده هو دار متواضعة لا قصرا. (دلالة الحال).</span></div><div class="exr"><span>كلف شخصا بشراء أضحية فأتى بها بعد العيد</span><span class="arrow">←</span><span class="res">فلا ينفذ لأن الدلالة الشرعية تقيد أن يأتي بها قبل العيد. ← <mark class="y">دلالة شرعية.</mark></span></div></div>
 </div>
-<div class="pg" id="p56"><span>56</span></div>
-<div class="pg" id="p57"><span>57</span></div>
-<h2 id="h69"><span class="n">٦٦</span> الحقيقةُ تُترك بدلالة العادة</h2>
-<div class="qs qs-meta">ص ٥٧</div>
+<a id="p56"></a>
+<a id="p57"></a>
+<h2 id="h69" class="rule"><span class="n">٦٦</span> الحقيقةُ تُترك بدلالة العادة</h2>
 <div class="qs qs-core"><h3>معنى الحقيقة:</h3>
 <p class="core">إذا أصبح المعنى الحقيقي للفظ، مهجوراً وشاع استعماله في معنا آخر لا يُراد به المعنى الحقيقي، بحيث إذ تترك الحقيقة.</p>
 <p class="core">(لأن العادة قرينة مانعة من إرادة المعنى الحقيقي).</p>
@@ -1528,8 +1464,7 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>من تطبيقات القاعدة:</h3>
 <div class="exl"><div class="exr"><span>لو حلف شخص ألا يضع قدمه في دار فلان</span><span class="arrow">←</span><span class="res">فينصرف ذلك إلى الدخول بأي وجه كان. راكباً أو ماشياً أو منتعلا أو حافياً.</span></div><div class="exr"><span>صيغ الماضي في العقود (بعتك - اشتريت مثلا)</span><span class="arrow">←</span><span class="res">يتم العقد بها وإن كان الصيغة في الماضي، وهو يبيع ويشتري الآن.</span></div></div>
 </div>
-<h2 id="h70"><span class="n">٦٧</span> السؤال مُعاد في الجواب</h2>
-<div class="qs qs-meta">ص ٥٧–٥٨</div>
+<h2 id="h70" class="rule"><span class="n">٦٧</span> السؤال مُعاد في الجواب</h2>
 <div class="qs qs-core"><h3>معنى القاعدة:</h3>
 <p class="core">إذا طُرح سؤال مفصل وورد الجواب عليه بإحدى الأدوات المجملة (نعم - بلى) فيعتبر الجواب مشتملا على ما في السؤال من تفصيل.</p>
 <p class="core">لأن مدلول هذه الأدوات (نعم - بلى - لا) يعتمد على ما قبلها ويكون جميع ما ورد في السؤال موجود في الجواب، ولو لم يكرره.</p>
@@ -1549,9 +1484,8 @@ mark{color:inherit}
 <div class="qs qs-quotes"><h3>أقوال العلماء</h3>
 <blockquote><cite>الإمام الزركشي قال: في المنثور في القواعد:</cite><p>الشخص قد يسأل عن أمر من الأمور قد يكون عاماً وقد يكون خاصاً والجواب عن السؤال قد يكون صريحاً أو يعدل به عن مقصود السائل إلى أمر آخر. فخُذ السؤال وضع منه جواباً.</p></blockquote>
 </div>
-<div class="pg" id="p58"><span>58</span></div>
-<h2 id="h71"><span class="n">٦٨</span> التأسيس أولى من التأكيد</h2>
-<div class="qs qs-meta">ص ٥٨–٥٩</div>
+<a id="p58"></a>
+<h2 id="h71" class="rule"><span class="n">٦٨</span> التأسيس أولى من التأكيد</h2>
 <div class="qs qs-core"><h3>معنى القاعدة:</h3>
 <p class="core">لو وجدت مثلا في القرآن أو السنة مكررة مرتين، فهل اللفظة الثانية مؤكدة للأولى أم تأسيس لمعنا جديد.</p>
 <p class="core">تأسيس معنا جديد أولى من تأكيد معنا قديم.</p>
@@ -1570,9 +1504,8 @@ mark{color:inherit}
 <blockquote><cite>قال أهل العلم:</cite><p>إذا أمكن حمل اللفظة الثانية على معنا جديد فهو أولى.</p></blockquote>
 <blockquote><cite>قال بعضهم:</cite><p>إعمال الكلام هو أولى من الإلغاء الكامل وأولى من التأكيد.</p></blockquote>
 </div>
-<div class="pg" id="p59"><span>59</span></div>
-<h2 id="h72"><span class="n">٦٩</span> إذا سقط الأصل سقط الفرع</h2>
-<div class="qs qs-meta">ص ٥٩–٦٠</div>
+<a id="p59"></a>
+<h2 id="h72" class="rule"><span class="n">٦٩</span> إذا سقط الأصل سقط الفرع</h2>
 <div class="qs qs-core"><h3>معنى القاعدة:</h3>
 <p class="core">هذه القاعدة يكثر ذكرها الفقهاء.</p>
 <p class="core">الشيء الذي يكون وجوده أصلاً لوجود شيء آخر <span class="side">(يتبعه في الوجود)</span> يكون ذلك الفرع مبني عليه، فإذا سقط الأصل سقط الفرع المبني عليه.</p>
@@ -1586,9 +1519,8 @@ mark{color:inherit}
 <div class="qs qs-list"><h3>توجد حالات استثنائية:</h3>
 <ul class="lst"><li>(قد يثبت فيها الفرع دون الأصل).</li><li>غالبا تكون في إثبات الحقوق لا أمام القاضي (الإقرارات).</li><li>أمثلة: أن يقول أحدهم لزيد على عمر 1000 درهم وأنا ضامن، فأنكر عمر الدين. لزم القائل ما ضمنه إذا ادعى زيد حقيقة هذا الأمر.</li></ul>
 </div>
-<div class="pg" id="p60"><span>60</span></div>
-<h2 id="h73"><span class="n">٧٠</span> الأصل لا يجتمع مع البدل</h2>
-<div class="qs qs-meta">ص ٦٠–٦١</div>
+<a id="p60"></a>
+<h2 id="h73" class="rule"><span class="n">٧٠</span> الأصل لا يجتمع مع البدل</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">من الأصول والقواعد المعتمدة عند الفقهاء أن الأصل والبدل لا يجتمعان، إلا ضعف الأصل ولم يسقط بالكلية فيُقويه البدل.</p>
 <p class="core">الأصل إذا وجد مع نقص، يكمل بالبدل، لكن أن يجمع بين الأصل والبدل فلا.</p>
@@ -1604,9 +1536,8 @@ mark{color:inherit}
 <blockquote><cite>قال النووي في المجموع:</cite><p>قد ذكرنا أن مذهبنا المشهور أن الجريح يلزمه غسل الصحيح والتيمم عن الجرح.</p></blockquote>
 <blockquote><cite>قال بن تيمية:</cite><p>ومذهب أبي حنيفة ومالك لا يجمع بين طهارة الماء وطهارة التيمم. الشافعية وأحمد. يغسل بالماء ويتيمم للباقي. وهو الصحيح في مذهب أحمد. وعن أبي حنيفة ومالك: أنه إذا كان أكثر بدنه صحيحاً اقتصر على الغسل ولا يلزمه التيمم وإن كان أكثره جريحاً تيمم ولا غسل عليه.</p></blockquote>
 </div>
-<div class="pg" id="p61"><span>61</span></div>
-<h2 id="h74"><span class="n">٧١</span> الكتاب كالخطاب</h2>
-<div class="qs qs-meta">ص ٦١–٦٢</div>
+<a id="p61"></a>
+<h2 id="h74" class="rule"><span class="n">٧١</span> الكتاب كالخطاب</h2>
 <div class="qs qs-list"><h3>من صيغ القاعدة:</h3>
 <ul class="lst"><li>البيان بالكتاب كالبيان باللسان.</li><li>الكتاب بين الغائبين كاللسان بين الحاضرين. لأن القلم أحد اللسانين.</li></ul>
 </div>
@@ -1626,9 +1557,8 @@ mark{color:inherit}
 <blockquote><cite>قال بن القيم في إعلام الموقعين:</cite><p>فمتى عرف مراد المتكلم بدليل من الأدلة وجب اتباع مراده. والألفاظ لم تقصد لذواتها، وإنما هي أدلة يُستدل بها على مراد المتكلم. إذا ظهر مراد المتكلم عمل بمقتضاه سواء كان بإشارة أو كتابة أو بإيماء أو دلالة عقلية أو قرينة حالية أو عادة مطردة.</p></blockquote>
 <blockquote><cite>قال الفقهاء:</cite><p>كل كتاب يحرر على الوجه المتعارف عليه بين الناس يكون حجة كالنطق باللسان.</p></blockquote>
 </div>
-<div class="pg" id="p62"><span>62</span></div>
-<h2 id="h75"><span class="n">٧٢</span> الشرطُ الباطل لا يؤثر بالعقد</h2>
-<div class="qs qs-meta">ص ٦٢–٦٤</div>
+<a id="p62"></a>
+<h2 id="h75" class="rule"><span class="n">٧٢</span> الشرطُ الباطل لا يؤثر بالعقد</h2>
 <div class="qs qs-list"><h3>من صيغ القاعدة:</h3>
 <ul class="lst"><li>الشرطُ الفاسد ليس بمفسد.</li></ul>
 </div>
@@ -1651,10 +1581,9 @@ mark{color:inherit}
 <div class="qs qs-quotes"><h3>أقوال العلماء</h3>
 <blockquote><cite><span class="side">(صاحب البدائع والصنائع)</span> قال الكاساني:</cite><p>فإن كان قوياً بأن دخل في صلب العقد (البدل أو المبدل)، لا يحتمل الجواز برفع المفسد. كما إذا باع عبداً بألف درهم ورطل من خمر فحط الخمر عن المشتري معفوا فسد (باطل) لا ينقلب صحيحاً (لا يصحح) وإن كان الفساد ضعيفاً وهو ما لا يدخل في صلب العقد كما في البيع شرط خيار لم يوقت جاز البيع لزوال المفسد.</p></blockquote>
 </div>
-<div class="pg" id="p63"><span>63</span></div>
-<div class="pg" id="p64"><span>64</span></div>
-<h2 id="h76"><span class="n">٧٣</span> الساقط لا يعود</h2>
-<div class="qs qs-meta">ص ٦٤–٦٥</div>
+<a id="p63"></a>
+<a id="p64"></a>
+<h2 id="h76" class="rule"><span class="n">٧٣</span> الساقط لا يعود</h2>
 <div class="qs qs-core"><h3>معنى القاعدة:</h3>
 <p class="core">من أسقط حقاً من حقوقه ثم أراد الرجوع فيه لا يمكنه (لا يجوز).</p>
 <p class="core">وهذا في حقوق الآدميين.</p>
@@ -1676,9 +1605,8 @@ mark{color:inherit}
 <div class="qs qs-quotes"><h3>أقوال العلماء</h3>
 <blockquote><cite>قال بن نجيم.</cite><p>أما حقوق الله تعالى فلا تقبل الإسقاط من العبد.</p></blockquote>
 </div>
-<div class="pg" id="p65"><span>65</span></div>
-<h2 id="h77"><span class="n">٧٤</span> الإسقاط قبل سبب الوجوب يكون لغواً</h2>
-<div class="qs qs-meta">ص ٦٥–٦٦</div>
+<a id="p65"></a>
+<h2 id="h77" class="rule"><span class="n">٧٤</span> الإسقاط قبل سبب الوجوب يكون لغواً</h2>
 <div class="qs qs-list"><h3>من صيغ القاعدة:</h3>
 <ul class="lst"><li>الإسقاط قبل وجود سبب الوجوب باطل:</li></ul>
 </div>
@@ -1694,9 +1622,8 @@ mark{color:inherit}
 <blockquote><cite><span class="side">(وقال بعضهم:)</span></cite><p>مجرد وعد لا يلزم منه الإسقاط مستقبلاً ويجوز الرجوع فيه والعود إلى المطالبة بالحق.</p></blockquote>
 <blockquote><cite>في فتح العلي المالك:</cite><p>كإبراء الزوجة زوجها من الصداق في نكاح التفويض <span class="side">(بدون المهر)</span> قبل البناء. وقبل أن تفرض لها. وإسقاط الزوجة عن نفسها نفقة المستقبل. وقال العز بن عبد السلام. بعض هذه المسائل أقوى من بعض. فهل يلزم الإسقاط في ذلك لأن سبب الوجوب قد وجد أم لا؟ قولان حكاهما بن رشد. ① - لزوم الإسقاط لجريان السبب. (إذا كان السبب موجوداً كان الإسقاط). ② - يصح الإسقاط قبل وجوبه وإن جرى سبب وجوبه. <span class="side">(الشافعي)</span></p></blockquote>
 </div>
-<div class="pg" id="p66"><span>66</span></div>
-<h2 id="h78"><span class="n">٧٥</span> ما يضمن بالعمد يضمن بالخطأ</h2>
-<div class="qs qs-meta">ص ٦٦–٦٧</div>
+<a id="p66"></a>
+<h2 id="h78" class="rule"><span class="n">٧٥</span> ما يضمن بالعمد يضمن بالخطأ</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">من باشر إتلاف حق لغيره فإنه يضمنه سواءً كان عمداً أو خطأً.</p>
 <p class="core">مجرد المباشرة للإتلاف يكون سبباً موجباً للضمان بغض النظر عن العمد أو الخطأ، وإذا ما صاحب ذلك تعمد فحكمان: ① حكم على مباشرة الإتلاف ② وحكم على تعمده. فيكون ضامناً من جهة القضاء، وآثماً من جهة الدين أمام الله.</p>
@@ -1717,9 +1644,8 @@ mark{color:inherit}
 <div class="qs qs-quotes"><h3>أقوال العلماء</h3>
 <blockquote><cite>قال بن نجيم الحنفي:</cite><p>المتلف بلا غصب تعتبر قيمته يوم التلف ولا خلاف فيه.</p></blockquote>
 </div>
-<div class="pg" id="p67"><span>67</span></div>
-<h2 id="h79"><span class="n">٧٦</span> كل عقد فاسد مردود إلى صحيحه</h2>
-<div class="qs qs-meta">ص ٦٧–٦٨</div>
+<a id="p67"></a>
+<h2 id="h79" class="rule"><span class="n">٧٦</span> كل عقد فاسد مردود إلى صحيحه</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">إذا اختل ركن من أركان العقد أو شرط لا تترتب عليه آثاره.</p>
 <p class="core">إذا تبين فساد العقد يفصل بين المتعاقدين. والفصل بينهما يكون كما لو كان هذا العقد صحيحاً (تترتب عليه آثاره).</p>
@@ -1731,9 +1657,8 @@ mark{color:inherit}
 <blockquote><cite>قال بعضهم:</cite><p>شركة على الذمم من غير صنعة ولا مال. * أبطلها الشافعية والمالكية لقولهم إن الشركة تتعلق بالمال.</p></blockquote>
 <div class="side">* جمع الجوامع للسبكي (الأصول). شافعي.</div>
 </div>
-<div class="pg" id="p68"><span>68</span></div>
-<h2 id="h80"><span class="n">٧٧</span> كل ما يصح تأبيده من عقود المعاوضات لا يصح توقيته</h2>
-<div class="qs qs-meta">ص ٦٨</div>
+<a id="p68"></a>
+<h2 id="h80" class="rule"><span class="n">٧٧</span> كل ما يصح تأبيده من عقود المعاوضات لا يصح توقيته</h2>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>عقود المعاوضات:</b><p>يكون فيها التبادل بين الطرفين.</p></div></div>
 </div>
@@ -1746,8 +1671,7 @@ mark{color:inherit}
 <div class="qs qs-quotes"><h3>أقوال العلماء</h3>
 <blockquote><cite>قال زفر الحنفي:</cite><p>في قول الرجل لامرأة تزوجتك لشهر فقالت زوجت نفسي منك. قال هو نكاح صحيح. لأن التوقيت شرط فاسد أما أصل العقد فهو صحيح. (نُسقط شرط التوقيت ويصح العقد). فيصح النكاح ويبطل الشرط. والتوقيت في العقد يبطل العقد عند الجمهور ويفسده عند الأحناف.</p></blockquote>
 </div>
-<h2 id="h81"><span class="n">٧٨</span> الإطلاق محمول على العادة</h2>
-<div class="qs qs-meta">ص ٦٨–٦٩</div>
+<h2 id="h81" class="rule"><span class="n">٧٨</span> الإطلاق محمول على العادة</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">للعادات والأعراف سلطان على النفوس، وتحكماً في العقول فمتى رسخت (اطردت، استمرت). اعتبرت من ضرورات الحياة التي لا يُستغنى عليها. ولذلك كان الألفاظ المطلقة في استعمال الناس يجوز تقييده بالعرف والعادة عند المالكية.</p>
 <p class="core">القاعدة تحت القاعدة الأم: العادة محكمة.</p>
@@ -1758,9 +1682,8 @@ mark{color:inherit}
 <div class="qs qs-quotes"><h3>أقوال العلماء</h3>
 <blockquote><cite>عبد الله المقري <span class="side">(المالكي)</span>:</cite><p>العادة عند مالك كالشرط تقيد المطلق وتخصص العام. حتى قال مالك بعدم وجوب إرضاع الأم ولدها إذا كان العرف يقتضي عدم إرضاع أمثالها لأبنائهن. فجعل العادة مخصصة لقوله تعالى <span class="ayah">﴿والوالدات يرضعن ...﴾</span>.</p></blockquote>
 </div>
-<div class="pg" id="p69"><span>69</span></div>
-<h2 id="h82"><span class="n">٧٩</span> ما لا يمكن الإحتراز منه فهو معفو عنه</h2>
-<div class="qs qs-meta">ص ٦٩–٧٠</div>
+<a id="p69"></a>
+<h2 id="h82" class="rule"><span class="n">٧٩</span> ما لا يمكن الإحتراز منه فهو معفو عنه</h2>
 <div class="qs qs-core"><h3>معنى القاعدة:</h3>
 <p class="core">كلما لا يستطيع المكلف التحفظ منه، والإبتعاد عنه من الأمور المطلوب منه تركها لكونها تفسد عبادة أو معاملة، يتجاوز عنه ولا يؤاخذ عنها.</p>
 <p class="core">القاعدة لها علاقة بالقاعدة الكبرى المشقة تجلب التيسير.</p>
@@ -1771,13 +1694,11 @@ mark{color:inherit}
 <div class="qs qs-terms"><h3>قدر النجاسة المعفو عنها</h3>
 <div class="terms"><div class="term"><b>نقل عن عمر: ذكره الكاساني. <span class="side">(في البدائع والصنائع)</span></b><p>أنه سُئل عن قليل النجاسة في الثوب. فقال إذا كان مثل ظفر هذا فلا يمنع جواز الصلاة.</p></div><div class="term"><b>الأحناف قالوا.</b><p>أن يسير النجاسة المعفو عنه هو مقدار الدرهم.</p></div><div class="term"><b>البابرتي <span class="side">(إمام المحققين الشافعي)</span>.</b><p>قال: وقدر الدرهم وما دونه من النجس الغليظ كالدم والبول والخمر وخرء الدجاج وبول الحمار، جازت الصلاة معه وإن زادت لم تجز.</p></div><div class="term"><b>الشافعية:</b><p>ما لا يدركه البصر المعتدل ووجه آخر اليسير عرفاً. <span class="side">(زكريا الأنصاري الشافعي)</span> والأوجه تصويره باليسير عرفاً وهو الحسن.</p></div><div class="term"><b>المالكية.</b><p>يعفى عما عسر منه الإحتراز مطلقاً دفعاً للحرج والمشقة.</p></div></div>
 </div>
-<div class="pg" id="p70"><span>70</span></div>
-<h2 id="h83"><span class="n">٨٠</span> كل ما أدى إثباته إلى نفيه فنفيه أولى</h2>
-<div class="qs qs-meta">ص ٧٠–٧١</div>
+<a id="p70"></a>
+<h2 id="h83" class="rule"><span class="n">٨٠</span> كل ما أدى إثباته إلى نفيه فنفيه أولى</h2>
 
-<div class="pg" id="p71"><span>71</span></div>
-<h2 id="h84"><span class="n">٨١</span> يغتفر في الوسائل ما لا يغتفر في المقاصد</h2>
-<div class="qs qs-meta">ص ٧١–٧٢</div>
+<a id="p71"></a>
+<h2 id="h84" class="rule"><span class="n">٨١</span> يغتفر في الوسائل ما لا يغتفر في المقاصد</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <div class="side">الوسائل (لغيره) – المقاصد (لذاته)</div>
 <p class="core">المقاصد في الشرع مقصودة لذاتها أما الوسائل فهي وسيلة معينة لغيرها.</p>
@@ -1792,9 +1713,8 @@ mark{color:inherit}
 <div class="qs qs-quotes"><h3>أقوال العلماء</h3>
 <blockquote><cite>قال العز بن عبد السلام:</cite><p>وقد تجوز المعاونة على الإثم والعدوان والفسوق والعصيان لا من جهة كونه معصية بل من جهة كونه وسيلة إلى مصلحة.</p></blockquote>
 </div>
-<div class="pg" id="p72"><span>72</span></div>
-<h2 id="h85"><span class="n">٨٢</span> الأيمان مبنية على الألفاظ لا على الأغراض</h2>
-<div class="qs qs-meta">ص ٧٢–٧٣</div>
+<a id="p72"></a>
+<h2 id="h85" class="rule"><span class="n">٨٢</span> الأيمان مبنية على الألفاظ لا على الأغراض</h2>
 <div class="side">(النيات)</div>
 <div class="side">(القاعدة حنفية)</div>
 <div class="qs qs-list"><h3>صيغة أخرى</h3>
@@ -1813,9 +1733,8 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>أمثلة</h3>
 <div class="exl"><div class="exr"><span>لو اغتاظ شخص فحلف ألا يشتري له شيئًا بـ 1. فاشترى بـ 1000</span><span class="arrow">←</span><span class="res">لم يحنث.</span></div><div class="side">(عند الأحناف)</div></div>
 </div>
-<div class="pg" id="p73"><span>73</span></div>
-<h2 id="h86"><span class="n">٨٣</span> العدل واجب في كل شيء والفضل مسنون</h2>
-<div class="qs qs-meta">ص ٧٣</div>
+<a id="p73"></a>
+<h2 id="h86" class="rule"><span class="n">٨٣</span> العدل واجب في كل شيء والفضل مسنون</h2>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>العدل</b><p>: أن تعطي ما عليك كما تأخذ ما هو لك</p></div><div class="term"><b>الفضل</b><p>: هو ما يسمى بالإحسان، أو الزيادة على الواجب.</p></div></div>
 </div>
@@ -1831,8 +1750,7 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>أمثلة</h3>
 <div class="exl"><div class="exr"><span>الإحسان: من استدان مالا ورد أكثر منه. فهل هذا جائز أم لا.</span><span class="arrow">←</span><span class="res">الصحيح أنه جائز من قبيل الإحسان ويكون ربًا إذا اشترطه.</span></div><div class="exr"><span>إنظار المعسر،</span><span class="arrow">←</span><span class="res">عدل وإبراؤه فضل وإحسان.</span></div></div>
 </div>
-<h2 id="h87"><span class="n">٨٤</span> تضمن المثليات بمثلها والمتقومات بقيمتها</h2>
-<div class="qs qs-meta">ص ٧٣–٧٤</div>
+<h2 id="h87" class="rule"><span class="n">٨٤</span> تضمن المثليات بمثلها والمتقومات بقيمتها</h2>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>المثليات</b><p>: ما كان له مثل أو مشابه. (في السوق).</p></div><div class="term"><b>المتقومات</b><p>: ما لا مثل له ولا مشابه. (في السوق).</p></div></div>
 </div>
@@ -1842,9 +1760,8 @@ mark{color:inherit}
 <div class="qs qs-ev"><h3>من السنة</h3>
 <ul class="ev"><li class="evp"><span class="q">النبي (ص) استلف بكرًا فردها رباعيًا <span class="side">(6 سنين)</span> وهو أفضل مما استقرضه.</span></li><li class="evp"><span class="q">لما غارت عائشة وكسرت الإناء (الصحن)، أخذه (ص) وأعطى الخادم صحنًا مثله.</span></li></ul>
 </div>
-<div class="pg" id="p74"><span>74</span></div>
-<h2 id="h88"><span class="n">٨٥</span> إذا تعذر المسمى رُجع إلى القيمة</h2>
-<div class="qs qs-meta">ص ٧٤–٧٥</div>
+<a id="p74"></a>
+<h2 id="h88" class="rule"><span class="n">٨٥</span> إذا تعذر المسمى رُجع إلى القيمة</h2>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>المسمى</b><p>: الثمن الذي اتفق عليه المتعاقدان. (سمي في العقد). سواء كان قيمة للشيء أم أقل أم أكثر.</p></div><div class="term"><b>القيمة</b><p>: سعر (الشيء) أو العادة الغالبة في السوق.</p></div></div>
 </div>
@@ -1858,9 +1775,8 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>أمثلة</h3>
 <div class="exl"><div class="exr one"><span>مثال: اشترى إنسان بيتًا قيمته 100 واشتراه بـ 50 أو العكس.</span></div><div class="exr"><span>إنسان أخذ سلعة ليشاور أهله في بيته، فتلفت هذه السلعة وهم لم يتفقوا على ثمنها</span><span class="arrow">←</span><span class="res">رجعا إلى قيمتها في السوق.</span></div><div class="exr"><span>إذا نكح امرأة وسمى لها مهرًا بـ 1000، وعادة الناس 5000،</span><span class="arrow">←</span><span class="res">فإن الواجب لها المسمى. فإن لم يكن قد سمى رجع إلى القيمة المتعارف عليها (المثل).</span></div></div>
 </div>
-<div class="pg" id="p75"><span>75</span></div>
-<h2 id="h89"><span class="n">٨٦</span> من سبق إلى المباحات فهو أحق بها من غيره</h2>
-<div class="qs qs-meta">ص ٧٥–٧٦</div>
+<a id="p75"></a>
+<h2 id="h89" class="rule"><span class="n">٨٦</span> من سبق إلى المباحات فهو أحق بها من غيره</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">الأصل في المباح أن من سبق إليه فهو أحق وأولى بها من غيره لكونها في الأصل مباحة ليست ملكا لأحد. وهذه تشمل أشياء كثيرة.</p>
 </div>
@@ -1879,9 +1795,8 @@ mark{color:inherit}
 <div class="qs qs-quotes"><h3>أقوال العلماء</h3>
 <blockquote><cite>قال بن عثيمين:</cite><p>فمن فعل نُزعت منه ولا حق له فيها.</p></blockquote>
 </div>
-<div class="pg" id="p76"><span>76</span></div>
-<h2 id="h90"><span class="n">٨٧</span> تستعمل القرعة عند التزاحم ولا مميز لأحدهما</h2>
-<div class="qs qs-meta">ص ٧٦</div>
+<a id="p76"></a>
+<h2 id="h90" class="rule"><span class="n">٨٧</span> تستعمل القرعة عند التزاحم ولا مميز لأحدهما</h2>
 <div class="qs qs-core"><h3>حكم القرعة:</h3>
 <p class="core">مشروع.</p>
 </div>
@@ -1894,8 +1809,7 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>أمثلة</h3>
 <div class="exl"><div class="exr one"><span>الأذان + الإقامة...</span></div><div class="exr one"><span>إذا وجب لإنسان حق مبهوم فيميز هذا الحق بالقرعة. (كسوة + طعام + شراب) كأن يقول: علي شيء لفلان.</span></div><div class="exr"><span>رجل طلق إحدى زوجاته وقد عينها ثم نسي.</span><span class="arrow">←</span><span class="res">قالوا يقترع بينهن.</span></div><div class="exr"><span>نسي صلاة يوم ولا يذكر أيها كانت:</span><span class="arrow">←</span><span class="res">قالوا يعيد صلاة يوم كامل.</span></div></div>
 </div>
-<h2 id="h91"><span class="n">٨٨</span> قد تتبعض الأحكام بحسب تفاوت أسبابها</h2>
-<div class="qs qs-meta">ص ٧٦–٧٧</div>
+<h2 id="h91" class="rule"><span class="n">٨٨</span> قد تتبعض الأحكام بحسب تفاوت أسبابها</h2>
 <div class="qs qs-core"><h3>معنى القاعدة،</h3>
 <p class="core">قد يوجد سبب الحكم لكن قد يتبعض الحكم فيقال ببعضه لا به كله.</p>
 </div>
@@ -1908,9 +1822,8 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>مثال:</h3>
 <div class="exl"><div class="exr"><span>لو ادعى رجل على امرأته أنه خالعها بشيء من المال وأتى بشاهد وحلف هو مع الشاهد.</span><span class="arrow">←</span><span class="res">ثبت له ذلك.</span></div><div class="exr"><span>لكن لو ادعته المرأة أنه خالعها وليس لها إلا شاهد وتريد الحلف.</span><span class="arrow">←</span><span class="res">فلا يثبت الخلع لأنها لا تدعي المال لكن الخلع.</span></div></div>
 </div>
-<div class="pg" id="p77"><span>77</span></div>
-<h2 id="h92"><span class="n">٨٩</span> إذا تزاحمت المصالح قُدم الأعلى منها</h2>
-<div class="qs qs-meta">ص ٧٧–٧٨</div>
+<a id="p77"></a>
+<h2 id="h92" class="rule"><span class="n">٨٩</span> إذا تزاحمت المصالح قُدم الأعلى منها</h2>
 <div class="qs qs-core"><h3>بمعنى:</h3>
 <p class="core">فيقدم الواجب على المستحب والراجح على المرجوح.</p>
 </div>
@@ -1926,9 +1839,8 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>أمثلة أخرى</h3>
 <div class="exl"><div class="exr"><span>شخص نام عن صلاة الظهر وما استيقظ إلا قبل غروب الشمس بقليل. فهل يطالب بالترتيب أم يصلي العصر ثم يقضي الظهر.</span><span class="arrow">←</span><span class="res">يصلي العصر أولا ثم يقضي الظهر.</span></div><div class="exr"><span>إنسان دخل المسجد قبل الغروب بقليل <span class="side">(لا يتسع إلا ركعة)</span> ووجد جنازة ماذا يفعل.</span><span class="arrow">←</span><span class="res">هنا يصلي العصر في وقتها ويفوت الجنازة.</span></div><div class="exr"><span>تزاحم بين مستحب ومستحب كمستحب قاصر وآخر متعد. فيقدم المتعد على القاصر.</span><span class="arrow">←</span><span class="res">كطلب العلم والتنفل. فيقدم الطلب على النفل.</span></div><div class="side">تحديد بالعرف.</div></div>
 </div>
-<div class="pg" id="p78"><span>78</span></div>
-<h2 id="h93"><span class="n">٩٠</span> الحوائج الأصلية للإنسان لا تُعد مالا فاضلا</h2>
-<div class="qs qs-meta">ص ٧٨</div>
+<a id="p78"></a>
+<h2 id="h93" class="rule"><span class="n">٩٠</span> الحوائج الأصلية للإنسان لا تُعد مالا فاضلا</h2>
 <div class="qs qs-core"><h3>معنى القاعدة:</h3>
 <p class="core">الحوائج التي لا غنًا للإنسان عنها كأنها أصل لحياته.</p>
 <p class="core">القاعدة تقرر أن ما كان من الحاجيات التي لا يُستغنى عنها عادة كالبيت والدابة وآلة العمل فإنه لا يعتبر مالا فضلا عادة.</p>
@@ -1942,8 +1854,7 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>مثال</h3>
 <div class="exl"><div class="exr"><span>من كان له بيت وسيارة وفرشه وهو مدين</span><span class="arrow">←</span><span class="res">لا يطلب منه بيع هذه الأساسيات لدفع الدين وإنما ينظره صاحب الدين.</span></div></div>
 </div>
-<h2 id="h94"><span class="n">٩١</span> إذا قويت القرائن قُدمت على الأصل</h2>
-<div class="qs qs-meta">ص ٧٨–٧٩</div>
+<h2 id="h94" class="rule"><span class="n">٩١</span> إذا قويت القرائن قُدمت على الأصل</h2>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>القرائن:</b><p>العلامات والأمارات ووقائع مادية ظاهرة محسوسة. وليست المعنوية (أنا أشعر)...</p></div><div class="term"><b>القرائن:</b><p>معتبرة في الشرع وقد تكون قوية وضعيفة.</p></div></div>
 </div>
@@ -1953,9 +1864,8 @@ mark{color:inherit}
 <div class="qs qs-ev"><h3>أدلة:</h3>
 <ul class="ev"><li class="evh"><span class="src">قوله (ص)</span><span class="q"><span class="hadith">«إذنها صماتها»</span> الصمت قرينة على القبول.</span></li></ul>
 </div>
-<div class="pg" id="p79"><span>79</span></div>
-<h2 id="h95"><span class="n">٩٢</span> الغرر اليسير معفو عنه</h2>
-<div class="qs qs-meta">ص ٧٩–٨٠</div>
+<a id="p79"></a>
+<h2 id="h95" class="rule"><span class="n">٩٢</span> الغرر اليسير معفو عنه</h2>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>الغرر:</b><p>الخطر والخداع (في اللغة). إصطلاحًا: مستور أو مجهول العاقبة.</p></div></div>
 </div>
@@ -1970,9 +1880,8 @@ mark{color:inherit}
 <blockquote><cite>أبو الوليد الباجي ذكر:</cite><p>ضابط في الغرر اليسير والكثير: قال ومعنى بيع الغرر والله أعلم ما كثر فيه الغرر، وغلب عليه حتى صار البيع يوصف ببيع الغرر.</p></blockquote>
 <blockquote><cite>بن رشد (الجد) قال:</cite><p>الشيء إذا كان مترددًا بين معنيين لا يوصف بأحدهما دون الآخر. إلا أن يكون أخص به وأغلب عليه.</p></blockquote>
 </div>
-<div class="pg" id="p80"><span>80</span></div>
-<h2 id="h96"><span class="n">٩٣</span> الحكم يدور مع علته وجودًا وعدمًا</h2>
-<div class="qs qs-meta">ص ٨٠–٨١</div>
+<a id="p80"></a>
+<h2 id="h96" class="rule"><span class="n">٩٣</span> الحكم يدور مع علته وجودًا وعدمًا</h2>
 <div class="qs qs-core"><h3>معنى القاعدة:</h3>
 <p class="core">العلة كلما وجدت في محل وجد الحكم معها، وكلما فقدت فقد الحكم معها.</p>
 </div>
@@ -1991,9 +1900,8 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>مثال:</h3>
 <div class="exl"><div class="exr one"><span>تعليل حرمة وطء المرأة بكونها معتدة وكونها حائضًا.</span></div><div class="side">تأسيس النظر - الدبوسي.</div></div>
 </div>
-<div class="pg" id="p81"><span>81</span></div>
-<h2 id="h97"><span class="n">٩٤</span> لا عبرة للتوهم</h2>
-<div class="qs qs-meta">ص ٨١</div>
+<a id="p81"></a>
+<h2 id="h97" class="rule"><span class="n">٩٤</span> لا عبرة للتوهم</h2>
 <div class="qs qs-terms"><h3>التعريفات</h3>
 <div class="terms"><div class="term"><b>التوهم:</b><p>الاحتمال العقلي البعيد النادر الحصول.</p></div><div class="term"><b>التوهم إصطلاحا:</b><p>إدراك الطرف المرجوح لا الراجح. وهو أسوء من الشك.</p></div></div>
 </div>
@@ -2006,8 +1914,7 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>أمثلة:</h3>
 <div class="exl"><div class="exr"><span>لو أراد أحد أن يضع في محله أو داره تبنًا أو حطبًا أو موادا أخرى سريعة الاشتعال فأراد جاره أن يمنعه من ذلك باحتمال أنه إذا احترق وصلته المضرة.</span><span class="arrow">←</span><span class="res">فلا يسري ولا يعتبر هذا المنع.</span></div><div class="exr"><span>لو أثبت الورثة الإرث بشهود قالوا لا نعلم له وارثًا غيرهم.</span><span class="arrow">←</span><span class="res">يقضى لهم ولا عبرة لاحتمال وجود وارث آخر لأنه موهوم.</span></div><div class="exr"><span>لو اشتبهت على إنسان القبلة فصلى إلى جهة دون تحرٍّ واجتهاد</span><span class="arrow">←</span><span class="res">لا تقبل صلاته.</span></div></div>
 </div>
-<h2 id="h98"><span class="n">٩٥</span> لا حجة مع الاحتمال الناشئ عن دليل</h2>
-<div class="qs qs-meta">ص ٨١–٨٢</div>
+<h2 id="h98" class="rule"><span class="n">٩٥</span> لا حجة مع الاحتمال الناشئ عن دليل</h2>
 <div class="qs qs-quotes"><h3>أصل هذه القاعدة</h3>
 <blockquote><cite>قال الدبوسي <span class="side">(تأسيس النظر)</span>:</cite><p>"إذا تمكنت التهمة من فعل الفاعل حكم بفساد فعله"، ومعنى تمكن التهمة، أن يكون لها مؤيد من ظاهر الحال وليس مجرد توهم.</p></blockquote>
 </div>
@@ -2020,9 +1927,8 @@ mark{color:inherit}
 <div class="qs qs-points"><h3>فائدة:</h3>
 <ul class="points"><li>هذا عند أبي حنيفة وأحمد، وأما عند مالك فإن كان المقر لا يتهم صح وإن كان في مرض موته وإلا لم يصح، وعند الشافعي يصح إقراره دائمًا.</li></ul>
 </div>
-<div class="pg" id="p82"><span>82</span></div>
-<h2 id="h99"><span class="n">٩٦</span> لا عبرة بالظن البين خطؤه</h2>
-<div class="qs qs-meta">ص ٨٢–٨٣</div>
+<a id="p82"></a>
+<h2 id="h99" class="rule"><span class="n">٩٦</span> لا عبرة بالظن البين خطؤه</h2>
 <div class="qs qs-core"><h3>الظن:</h3>
 <p class="core">يجوز العمل به ويقوم مقام غلبة الظن عند تعذر اليقين. لكن إذا خالفه اليقين بطل ذلك العمل وصار غير معتد به.</p>
 <p class="core">إذا بنينا فعلا من حكم أو إستحقاقًا على ظن ثم تبين خطؤ ذلك الظن وجب عدم اعتبار ذلك الفعل وإلغاؤه.</p>
@@ -2030,9 +1936,8 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>أمثلة:</h3>
 <div class="exl"><div class="exr"><span>المجتهد في المسائل الظنية إذا عرض له استنباط أو دليل آخر أقوى</span><span class="arrow">←</span><span class="res">وجب عليه الرجوع عن القول الأول إلى الآخر.</span></div><div class="exr"><span>شخص ظن أنه متطهر ثم تبين له يقينًا بعد الصلاة أنه كان ناقضا وضوءه</span><span class="arrow">←</span><span class="res">وجب عليه الإعادة.</span></div><div class="exr"><span>لو دفع الزكاة إلى من ظنه من أهلها، ثم بدى له عكس ذلك</span><span class="arrow">←</span><span class="res">لم تجزئه. ولزمه دفعها مجددًا.</span></div><div class="exr one"><span>ظن</span></div></div>
 </div>
-<div class="pg" id="p83"><span>83</span></div>
-<h2 id="h100"><span class="n">٩٧</span> المشغول لا يشغل</h2>
-<div class="qs qs-meta">ص ٨٣–٨٤</div>
+<a id="p83"></a>
+<h2 id="h100" class="rule"><span class="n">٩٧</span> المشغول لا يشغل</h2>
 <div class="qs qs-core"><h3>معنى القاعدة:</h3>
 <p class="core">المشغول بشيء لا يشغل بشيء آخر كالرهن مثلا. لا يعطى ولا يُباع ولا يُهاب... حتى ينفك الرهن أو بإذن المرتهن.</p>
 </div>
@@ -2048,9 +1953,8 @@ mark{color:inherit}
 <div class="qs qs-core"><h3>خلاصة:</h3>
 <p class="core">إذا كان الشيء المستأجر في ضمانه على المؤجر مما يدل على أن الإجار حقيقي صحيح لا صوري وبعد انتهاء مدة الاستئجار تنتقل الملكية للمستأجر وينتقل الضمان عليه فلا بأس.</p>
 </div>
-<div class="pg" id="p84"><span>84</span></div>
-<h2 id="h101"><span class="n">٩٨</span> الشك بعد الفراغ من العبادة لا يؤثر</h2>
-<div class="qs qs-meta">ص ٨٤–٨٥</div>
+<a id="p84"></a>
+<h2 id="h101" class="rule"><span class="n">٩٨</span> الشك بعد الفراغ من العبادة لا يؤثر</h2>
 <div class="qs qs-core"><h3>معنى القاعدة</h3>
 <p class="core">سواء شككت في النية أو في أجزاء العبادة لا يؤثر بعد الفراغ.</p>
 <p class="core">الأصل وقوع العبادة وتمامها على الوجه المطلوب.</p>
@@ -2065,9 +1969,8 @@ mark{color:inherit}
 <blockquote><cite>الزركشي.</cite><p>فرق الشافعي بين الشك في الفعل والشك بعد الفعل فلم يوجب فإن المصلي لو كلفا</p></blockquote>
 <blockquote><cite>بن رجب <span class="side">(في القواعد)</span>.</cite><p>وإن كان الأصل عدم الإتيان به وعدم براءة الذمة، لكن الظاهر من أفعال المكلفين للعبادات أن تقع على وجه الكمال، فيرجح هذا الظاهر على الأصل.</p></blockquote>
 </div>
-<div class="pg" id="p85"><span>85</span></div>
-<h2 id="h102"><span class="n">٩٩</span> حديث النفس معفو عنه مالم يقارنه كلام أو عمل</h2>
-<div class="qs qs-meta">ص ٨٥</div>
+<a id="p85"></a>
+<h2 id="h102" class="rule"><span class="n">٩٩</span> حديث النفس معفو عنه مالم يقارنه كلام أو عمل</h2>
 <div class="qs qs-ev"><h3>دليلها:</h3>
 <ul class="ev"><li class="evh"><span class="src">عن أبي هريرة أن النبي (ص) قال:</span><span class="q"><span class="hadith">«إن الله تبارك وتعالى تجاوز عن أمتي ما حدثت به أنفسها مالم تعمل به أو تتكلم»</span>. (الصحيحين).</span></li></ul>
 </div>
@@ -2077,8 +1980,7 @@ mark{color:inherit}
 <div class="qs qs-ex"><h3>أمثلة:</h3>
 <div class="exl"><div class="exr"><span>القول الصحيح في المسألة أن تحديث النفس بالطلاق</span><span class="arrow">←</span><span class="res">ليس طلاقًا مالم تلفظه.</span></div><div class="exr"><span>تحديث النفس بالمعصية</span><span class="arrow">←</span><span class="res">لا إثم فيه مالم يباشر المعصية أو يتفوه بها بلسانه.</span></div><div class="exr"><span>تحديث النفس في رمضان بالإفطار</span><span class="arrow">←</span><span class="res">ليس إفطارًا مالم يأكل أو يشرب.</span></div><div class="exr"><span>تحديث النفس بأمر يتعلق بالله</span><span class="arrow">←</span><span class="res">لا يضر دين الإنسان مالم يحصل استرسال أو رضا.</span></div><div class="side">(الاسترسال ← ذريعة إلى المعصية لذلك نُهي لا لذاته لكن لغيره)</div></div>
 </div>
-<h2 id="h103"><span class="n">١٠٠</span> يغتفر في التابع مالا يغتفر في المتبوع</h2>
-<div class="qs qs-meta">ص ٨٥–٨٦</div>
+<h2 id="h103" class="rule"><span class="n">١٠٠</span> يغتفر في التابع مالا يغتفر في المتبوع</h2>
 <div class="qs qs-core"><h3>قال بعضهم:</h3>
 <p class="core">يسامح في التابع مادام تابعا مالا يتسامح فيه إذا كان متبوعًا.</p>
 </div>

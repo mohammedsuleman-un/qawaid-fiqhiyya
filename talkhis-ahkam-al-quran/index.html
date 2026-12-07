@@ -52,8 +52,9 @@ main{min-width:0}
 .book{font-family:var(--display);font-size:20px;line-height:2.05;text-align:justify}
 .book p{margin:0 0 8px}
 .book h2{font-size:22px;color:var(--head-ink);background:var(--head-bg);border-bottom:2px solid var(--head-line);padding:4px 12px;margin:26px 0 10px;line-height:1.6;scroll-margin-top:12px}
-/* Bladzijdenummers niet tonen (wens Mohammed, 7 dec 2026); het element blijft als anker voor links */
-.pg{height:0;margin:0;overflow:hidden;visibility:hidden}
+.pg{display:flex;align-items:center;gap:10px;margin:22px 0 10px;color:var(--muted);font-family:var(--body);font-size:12px}
+.pg::before,.pg::after{content:"";flex:1;border-top:1px dashed var(--line)}
+.pg span{border:1px solid var(--line);border-radius:99px;padding:0 10px}
 .ayah{color:var(--ayah);font-weight:700;font-size:1.08em}
 .hadith{color:var(--hadith);font-weight:700}
 .sharh,.sharh p{color:var(--sharh);font-style:italic;font-size:.93em}
