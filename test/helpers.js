@@ -35,6 +35,8 @@ export async function freshDb () {
 }
 
 const ROOT = new URL('../', import.meta.url)
+// Migraties lezen grote seeddata als JSON uit de site (op Cloudflare via env.ASSETS).
+globalThis.ZB_ASSET = async (path) => JSON.parse(readFileSync(new URL('.' + path, ROOT), 'utf8'))
 // Bestanden uit de repo serveren zoals env.ASSETS in Cloudflare Pages.
 export const ASSETS = {
   fetch: async (url) => new Response(readFileSync(new URL('.' + decodeURIComponent(new URL(url).pathname), ROOT)))

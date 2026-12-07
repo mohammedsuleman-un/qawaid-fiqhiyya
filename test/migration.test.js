@@ -204,4 +204,13 @@ test('migraties zijn terug te draaien en opnieuw uit te voeren', async () => {
     JOIN content_translations t ON t.entity_type = 'chapter' AND t.entity_id = c.id AND t.lang = 'ar'
     JOIN content_versions v ON v.id = t.published_version_id WHERE b.slug = 'al-qawaid-al-fiqhiyya' AND t.title LIKE '٦ اليقين%'`)
   assert.ok(r6.body.includes('<div class="qs qs-terms"><h3>التعريفات</h3>') && r6.body.includes('<div class="qs qs-ex"><h3>أمثلة:</h3>') && r6.body.includes('<blockquote><cite>قال السيوطي'))
+  // الوجيز من باب القياس (migratie 189): één hoofdstuk per roze kop, onder Usul al-fiqh, met plakbriefjes.
+  const wj = await conn.execute(`SELECT t.title, v.body FROM chapters c JOIN books b ON b.id = c.book_id
+    JOIN categories k ON k.id = b.category_id
+    JOIN content_translations t ON t.entity_type = 'chapter' AND t.entity_id = c.id AND t.lang = 'ar'
+    JOIN content_versions v ON v.id = t.published_version_id
+    WHERE b.slug = 'al-wajiz-min-bab-al-qiyas' AND b.status = 'published' AND k.slug = 'usul-al-fiqh' ORDER BY c.position`)
+  assert.equal(wj.length, 29)
+  assert.deepEqual([wj[0].title, wj[3].title], ['القياس', 'الاستحسان'])
+  assert.ok(wj.some((c) => c.body.includes('<div class="note">')) && wj[0].body.includes('<div class="pg" id="p1">'))
 })
