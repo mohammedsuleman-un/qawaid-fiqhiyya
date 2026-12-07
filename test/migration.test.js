@@ -199,6 +199,7 @@ test('migraties zijn terug te draaien en opnieuw uit te voeren', async () => {
   assert.ok(qf.length > 100)
   assert.ok(qf.some((c) => c.title.startsWith('١ ')) && qf.some((c) => c.title.startsWith('١٠٠ ')))
   assert.ok(!qf.some((c) => c.title === 'قائمة القواعد')) // migratie 184: lijst alleen in de inhoudsopgave
+  assert.ok(!qf.some((c) => /[\[\]():]|\.$/.test(c.title))) // migratie 190: titels zonder losse leestekens
   // migratie 186: per regel vaste vakken (begrippen, betekenis, bewijzen, voorbeelden), uitspraken als citaat
   const [r6] = await conn.execute(`SELECT v.body FROM chapters c JOIN books b ON b.id = c.book_id
     JOIN content_translations t ON t.entity_type = 'chapter' AND t.entity_id = c.id AND t.lang = 'ar'
