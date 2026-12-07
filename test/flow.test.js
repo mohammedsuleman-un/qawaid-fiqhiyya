@@ -352,7 +352,8 @@ test('hadith per hoofdstuk en personenregister; biografie pas zichtbaar na publi
   assert.ok(titles.length > 3)
   assert.equal(new Set(titles).size, titles.length) // elk onderdeel één keer, in boekvolgorde
   assert.match(hp.html, /<nav class="parts">/)
-  assert.match(hp.html, /<a href="\/boek\/talkhis-jam-al-jawami\/[^"]+\?lang=ar">صفحة \d+<\/a>/)
+  assert.match(hp.html, /<a href="\/boek\/talkhis-jam-al-jawami\/[^"]+\?lang=ar">[^<]+<\/a>/) // hoofdstuktitel, geen bladzijdenummer (wens Mohammed, 7 dec 2026)
+  assert.doesNotMatch(hp.html, />صفحة \d+</)
 
   // Bron en beoordeling: alleen medewerkers, en daarna openbaar zichtbaar.
   const list = await call(conn, 'GET', '/api/admin/hadith', adminHadith, { cookie: s.editorCookie })
