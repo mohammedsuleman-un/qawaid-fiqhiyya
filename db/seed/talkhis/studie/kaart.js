@@ -41,7 +41,7 @@ function side (c, u, i) {
     subtitle: p(c.subtitle),
     summary: p(c.summary),
     source: {
-      label: i ? 'Notities bij Talkhīs Jamʿ al-Jawāmiʿ (as-Subkī)' : 'مذكرات تلخيص جمع الجوامع للسبكي',
+      label: i ? 'Notities bij Talkhīs Sharḥ Jamʿ al-Jawāmiʿ (as-Subkī)' : 'مذكرات تلخيص شرح جمع الجوامع للسبكي',
       pages: u.pages,
       url: 'https://zuiverebron.nl/boek/talkhis-jam-al-jawami?lang=ar#p{p}'
     },
