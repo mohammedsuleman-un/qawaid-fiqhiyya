@@ -2,6 +2,7 @@
 // (الصعبة) p9 en (الباقلاني) p45 toegevoegd, للمعتزلة → للأشاعرة op p37, en de zijdelingse
 // فائدة-notitie op p118 (met موافقتهم) opgenomen. Vervangt in de gepubliceerde hoofdstukken en werkt
 // de zoekindex bij; een vervanging die niet (meer) voorkomt, wordt overgeslagen.
+// 13 dec (later): bron p118 door Mohammed aangevuld als «حسن البخاري»; in bestaande databases doet migratie 193 dat.
 import { searchText } from '../../lib/content.js'
 
 const SLUG = 'talkhis-jam-al-jawami'
@@ -20,7 +21,7 @@ export const FIXES = [
   ],
   [
     "<div class=\"side\">(البيع مبني على المكايسة والمشاحة والنكاح مبني على المكارمة والمسامحة)</div>",
-    "<div class=\"side\">(البيع مبني على المكايسة والمشاحة والنكاح مبني على المكارمة والمسامحة)</div>\n<div class=\"side\"><b class=\"lbl\">فائدة</b>: بن قدامة في الروضة والطوفي في البلبل لم يُحققا فنسبا للأحناف خلافهم مطلقاً في صورة اتحاد السبب والحكم. والظاهر موافقتهم إن كان التعلق بالحكم، وإنما خالفوا فيما تعلق بالسبب فقط. (صه[؟] البخاري).</div>"
+    "<div class=\"side\">(البيع مبني على المكايسة والمشاحة والنكاح مبني على المكارمة والمسامحة)</div>\n<div class=\"side\"><b class=\"lbl\">فائدة</b>: بن قدامة في الروضة والطوفي في البلبل لم يُحققا فنسبا للأحناف خلافهم مطلقاً في صورة اتحاد السبب والحكم. والظاهر موافقتهم إن كان التعلق بالحكم، وإنما خالفوا فيما تعلق بالسبب فقط. (حسن البخاري).</div>"
   ]
 ]
 
