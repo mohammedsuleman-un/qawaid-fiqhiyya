@@ -412,7 +412,15 @@ test('hadith per hoofdstuk en personenregister; biografie pas zichtbaar na publi
 })
 
 test('بحوث علمية: onderzoek aanmaken, pas na publicatie op /buhuth', async () => {
-  assert.match((await page(researchPage, '/buhuth', {})).html, /ستُنشر البحوث هنا قريبًا/)
+  const start = await page(researchPage, '/buhuth', {})
+  assert.match(start.html, /href="\/artikel\/manat-ithbat-al-ahilla\?lang=ar"/) // migratie 196
+  assert.match(start.html, /href="\/artikel\/awd-al-hukm-al-mansukh\?lang=ar"/)
+  assert.ok(!start.html.includes('17 ديسمبر')) // kopgegevens niet in het uittreksel
+  const paper = await page(articlePage, '/artikel/awd-al-hukm-al-mansukh', { slug: 'awd-al-hukm-al-mansukh' })
+  assert.match(paper.html, /<h1>عودُ الحكمِ المنسوخِ إذا عادتْ علّتُهُ<\/h1>/)
+  assert.match(paper.html, /class="r-toc"[\s\S]*href="#r1"/)
+  assert.match(paper.html, /href="\/buhuth\/pdf\/awd-al-hukm-al-mansukh\.pdf" download/)
+  assert.match(paper.html, /class="r-qawl"/)
   const r = await call(conn, 'POST', '/api/admin/articles', adminArticles, { cookie: s.adminCookie, body: { slug: 'eerste-onderzoek', kind: 'research', title: 'بحث في القياس', lang: 'ar' } })
   assert.equal(r.status, 200)
   assert.ok(!(await page(researchPage, '/buhuth', {})).html.includes('بحث في القياس')) // nog concept

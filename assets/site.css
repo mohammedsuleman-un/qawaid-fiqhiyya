@@ -324,3 +324,50 @@ details.login>summary::after,details.login>summary::before{content:none!importan
 
 /* ZAD-vakken: Arabische naam klein onder de Nederlandse kop. */
 .zcell .zar { display: block; font-family: var(--display, 'Amiri', serif); font-size: 15px; line-height: 1.4; color: var(--muted); text-align: left; margin-top: 1px; }
+
+/* بحوث علمية: vaste opmaak voor onderzoeken (/artikel/<slug> met soort research) */
+:root{--r-navy:#16365c;--r-navy-bg:#eef3f9;--r-nass-bg:#f0f6f1;--r-qawl-bg:#faf4ea;--r-qawl-line:#a8670f}
+:root[data-theme="dark"]{--r-navy:#9cc2ec;--r-navy-bg:#1a2838;--r-nass-bg:#17261b;--r-qawl-bg:#2a2318;--r-qawl-line:#d29a4a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--r-navy:#9cc2ec;--r-navy-bg:#1a2838;--r-nass-bg:#17261b;--r-qawl-bg:#2a2318;--r-qawl-line:#d29a4a}}
+.research-paper{max-width:900px}
+.rpaper{text-align:justify}
+.rpaper .r-top{text-align:center;border-bottom:3px solid var(--r-navy);padding:8px 0 18px;margin-bottom:20px}
+.rpaper .r-kind{font-family:var(--body);font-size:13px;color:var(--gold);margin:0 0 6px;letter-spacing:.02em}
+.rpaper .r-top h1{font-family:var(--display);font-size:clamp(26px,4.4vw,38px);line-height:1.5;color:var(--r-navy);margin:0 0 8px}
+.rpaper .r-sub{font-size:1.02em;margin:0;color:var(--ink)}
+.rpaper .r-by{font-weight:700;margin:6px 0 0;color:var(--r-navy)}
+.rpaper .r-date{font-family:var(--body);font-size:14px;color:var(--muted);margin:6px 0 0}
+.rpaper .r-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 0}
+.rpaper .r-actions .sbtn{font-family:var(--body);font-size:14px;cursor:pointer}
+.r-toc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:0 0 24px;font-family:var(--body);font-size:15px;line-height:1.8}
+.r-toc summary{font-weight:600;color:var(--r-navy);cursor:pointer}
+.r-toc ol{list-style:none;margin:8px 0 0;padding:0}
+.r-toc li.h3{padding-inline-start:20px;font-size:14px}
+.r-toc a{text-decoration:none;color:var(--ink)}
+.r-toc a:hover{color:var(--accent);text-decoration:underline}
+.rpaper .chapter>.tools{float:inline-end}
+.rpaper h2{font-family:var(--display);color:var(--r-navy);background:none;font-size:1.45em;border-bottom:2px solid var(--r-navy);padding:0 0 4px;margin:1.6em 0 .6em;line-height:1.6}
+.rpaper h3{font-family:var(--display);color:var(--hadith);font-size:1.2em;margin:1.3em 0 .4em}
+.rpaper h4{font-family:var(--display);color:var(--hadith);font-size:1.05em;margin:1.1em 0 .3em}
+.rpaper .r-abstract{background:var(--r-navy-bg);border-radius:12px;padding:6px 20px 10px;margin:0 0 20px}
+.rpaper .r-abstract h2{border:0;margin:.6em 0 .2em;font-size:1.2em}
+.rpaper .r-box{background:var(--r-navy-bg);border-inline-start:5px solid var(--r-navy);padding:8px 18px;margin:14px 0;border-radius:4px}
+.rpaper .r-box h3{color:var(--r-navy);margin-top:.4em}
+.rpaper .r-nass{background:var(--r-nass-bg);border-inline-start:5px solid var(--ayah);padding:8px 18px;margin:12px 0;border-radius:4px}
+.rpaper .r-qawl{background:var(--r-qawl-bg);border-inline-start:5px solid var(--r-qawl-line);padding:8px 18px;margin:12px 0;border-radius:4px}
+.rpaper .r-nass p,.rpaper .r-qawl p{margin:.2em 0}
+.rpaper .r-qawl b{color:var(--hadith)}
+.rpaper .r-src{font-family:var(--body);font-size:13px;color:var(--muted);margin-top:4px}
+.rpaper .r-hadith{color:var(--hadith);font-weight:700}
+.rpaper .r-quote{color:var(--sharh)}
+.rpaper .r-label{font-weight:700;color:var(--r-navy);margin-top:1em}
+.rpaper .r-note{color:var(--muted);font-size:.92em}
+.rpaper .r-end{text-align:center;font-weight:700;margin-top:2em}
+.rpaper .r-refs{font-size:.92em}
+.rpaper .r-tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:.9em;line-height:1.7;text-align:start}
+.rpaper .r-tbl th{background:var(--r-navy);color:#fff;font-family:var(--body);font-weight:500;padding:8px 10px}
+.rpaper .r-tbl td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;background:var(--surface)}
+.rpaper .r-tbl tr:nth-child(even) td{background:var(--surface2)}
+@media (max-width:640px){.rpaper .r-tbl{display:block;overflow-x:auto}}
+@media print{.top,.back,.r-actions,.r-toc,.tools,.fbbtn,#fbbtn{display:none!important}.rpaper{font-size:14pt}.rpaper .r-nass,.rpaper .r-qawl,.rpaper .r-box,.rpaper .r-tbl tr{break-inside:avoid}}
+:root[data-theme="dark"] .rpaper .r-tbl th{color:#0f1614}
