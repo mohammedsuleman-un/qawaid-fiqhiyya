@@ -44,6 +44,8 @@ import * as adminPersons from '../functions/api/admin/persons/index.js'
 import * as adminPerson from '../functions/api/admin/persons/[id].js'
 import * as adminArticles from '../functions/api/admin/articles/index.js'
 import * as zadPage from '../functions/zad/index.js'
+import * as researchPage from '../functions/buhuth/index.js'
+import * as articlePage from '../functions/artikel/[slug].js'
 import * as zadImport from '../functions/api/admin/import/zad.js'
 
 const conn = await freshDb()
@@ -407,6 +409,26 @@ test('hadith per hoofdstuk en personenregister; biografie pas zichtbaar na publi
   assert.equal((await call(conn, 'POST', '/api/admin/persons', adminPersons, { cookie: s.adminCookie, body: { slug: 'nieuwe-persoon', name_ar: 'فلان' } })).status, 400)
   const arts = await call(conn, 'GET', '/api/admin/articles', adminArticles, { cookie: s.editorCookie })
   assert.ok(!arts.data.some((a) => a.kind === 'person'))
+})
+
+test('بحوث علمية: onderzoek aanmaken, pas na publicatie op /buhuth', async () => {
+  assert.match((await page(researchPage, '/buhuth', {})).html, /ستُنشر البحوث هنا قريبًا/)
+  const r = await call(conn, 'POST', '/api/admin/articles', adminArticles, { cookie: s.adminCookie, body: { slug: 'eerste-onderzoek', kind: 'research', title: 'بحث في القياس', lang: 'ar' } })
+  assert.equal(r.status, 200)
+  assert.ok(!(await page(researchPage, '/buhuth', {})).html.includes('بحث في القياس')) // nog concept
+  const draft = await call(conn, 'POST', '/api/admin/versions', versions, { cookie: s.adminCookie,
+    body: { entity_type: 'article', entity_id: r.data.id, lang: 'ar', title: 'بحث في القياس', body: '<h2>المقدمة</h2><p>الحمد لله، هذا بحث في حجية القياس.</p>', reason: 'Eerste versie' } })
+  assert.equal(draft.status, 200)
+  for (const a of ['submit', 'approve', 'publish']) {
+    assert.equal((await call(conn, 'POST', `/api/admin/versions/${draft.data.id}/${a}`, action, { cookie: s.adminCookie, params: { id: String(draft.data.id), action: a }, body: {} })).status, 200)
+  }
+  const list = await page(researchPage, '/buhuth', {})
+  assert.match(list.html, /href="\/artikel\/eerste-onderzoek\?lang=ar"/)
+  assert.match(list.html, /هذا بحث في حجية القياس/)
+  assert.ok(!list.html.includes('المقدمة')) // kopjes niet in het uittreksel
+  assert.match((await page(researchPage, '/buhuth?lang=nl', {})).html, /alleen in het Arabisch/)
+  const one = await page(articlePage, '/artikel/eerste-onderzoek', { slug: 'eerste-onderzoek' })
+  assert.match(one.html, /href="\/buhuth\?lang=ar" aria-current="page"/)
 })
 
 test('gedeactiveerd account kan niet meer inloggen', async () => {
