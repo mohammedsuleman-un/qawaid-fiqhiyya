@@ -421,6 +421,8 @@ test('بحوث علمية: onderzoek aanmaken, pas na publicatie op /buhuth', as
   assert.match(paper.html, /class="r-toc"[\s\S]*href="#r1"/)
   assert.match(paper.html, /href="\/buhuth\/pdf\/awd-al-hukm-al-mansukh\.pdf" download/)
   assert.match(paper.html, /class="r-qawl"/)
+  const nl = await page(articlePage, '/artikel/awd-al-hukm-al-mansukh?lang=nl', { slug: 'awd-al-hukm-al-mansukh' })
+  assert.match(nl.html, /PDF downloaden/) // Arabische tekst met Nederlandse knoppen
   const r = await call(conn, 'POST', '/api/admin/articles', adminArticles, { cookie: s.adminCookie, body: { slug: 'eerste-onderzoek', kind: 'research', title: 'بحث في القياس', lang: 'ar' } })
   assert.equal(r.status, 200)
   assert.ok(!(await page(researchPage, '/buhuth', {})).html.includes('بحث في القياس')) // nog concept
