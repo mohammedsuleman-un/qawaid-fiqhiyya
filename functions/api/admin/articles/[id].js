@@ -12,7 +12,7 @@ export async function onRequestPatch ({ request, params, data: { conn, user } })
   if (meta.length) {
     need(user, 'content.create')
     if (input.access_level !== undefined && !ACCESS_LEVELS.includes(input.access_level)) fail(400, 'Onbekend toegangsniveau')
-    if (input.kind !== undefined && !['article', 'summary'].includes(input.kind)) fail(400, 'Onbekende soort')
+    if (input.kind !== undefined && !['article', 'summary', 'research'].includes(input.kind)) fail(400, 'Onbekende soort')
     await conn.execute(`UPDATE articles SET ${meta.map((f) => `${f} = ?`).join(', ')} WHERE id = ?`,
       [...meta.map((f) => input[f] === '' ? null : input[f]), articleId])
   }

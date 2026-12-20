@@ -31,7 +31,7 @@ export async function onRequestPost ({ request, data: { conn, user } }) {
   const [dup] = await conn.execute('SELECT 1 AS x FROM articles WHERE slug = ?', [slug])
   if (dup) fail(400, 'Dit adres bestaat al')
   const articleId = await insert(conn, `INSERT INTO articles (slug, kind, category_id, book_id, access_level, created_by)
-    VALUES (?, ?, ?, ?, ?, ?)`, [slug, input.kind === 'summary' ? 'summary' : 'article', input.category_id || null,
+    VALUES (?, ?, ?, ?, ?, ?)`, [slug, ['summary', 'research'].includes(input.kind) ? input.kind : 'article', input.category_id || null,
     input.book_id || null, ACCESS_LEVELS.includes(input.access_level) ? input.access_level : 'public', user.id])
   await conn.execute("INSERT INTO content_translations (entity_type, entity_id, lang, title) VALUES ('article', ?, ?, ?)",
     [articleId, input.lang === 'nl' ? 'nl' : 'ar', str(input.title)])
