@@ -416,6 +416,7 @@ test('بحوث علمية: onderzoek aanmaken, pas na publicatie op /buhuth', as
   assert.match(start.html, /href="\/artikel\/manat-ithbat-al-ahilla\?lang=ar"/) // migratie 196
   assert.match(start.html, /href="\/artikel\/awd-al-hukm-al-mansukh\?lang=ar"/)
   assert.ok(!start.html.includes('17 ديسمبر')) // kopgegevens niet in het uittreksel
+  assert.match(start.html, /كتبه طلبة معهد ابن القيم: هشام جحفة، سعيد أكوح، المدني أفلاح، يوسف أبو وائل/) // migratie 197
   const paper = await page(articlePage, '/artikel/awd-al-hukm-al-mansukh', { slug: 'awd-al-hukm-al-mansukh' })
   assert.match(paper.html, /<h1>عودُ الحكمِ المنسوخِ إذا عادتْ علّتُهُ<\/h1>/)
   assert.match(paper.html, /class="r-toc"[\s\S]*href="#r1"/)
