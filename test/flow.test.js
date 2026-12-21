@@ -212,8 +212,10 @@ test('redacteur schrijft een Nederlandse vertaling; die is pas zichtbaar na goed
   const c = await call(conn, 'GET', `/api/admin/content/chapter/${s.chapter.id}`, content, { cookie: s.editorCookie, params: { type: 'chapter', id: String(s.chapter.id) } })
   assert.ok(!JSON.stringify(c.data).includes('<script>'))
 
+  // Buiten ZAD toont de Nederlandse weergave de Arabische tekst (wens Mohammed, 21 dec 2026).
   const nl = await page(chapterPage, `/boek/talkhis-jam-al-jawami/${s.chapter.slug}?lang=nl`, { slug: 'talkhis-jam-al-jawami', chapter: s.chapter.slug })
-  assert.match(nl.html, /nog niet in het Nederlands vertaald/)
+  assert.ok(!nl.html.includes('nog niet in het Nederlands vertaald'))
+  assert.match(nl.html, /<article class="book" lang="ar" dir="rtl">/)
 
   const act = (cookie, a, comment) => call(conn, 'POST', `/api/admin/versions/${s.versionId}/${a}`, action,
     { cookie, params: { id: String(s.versionId), action: a }, body: { comment } })
@@ -228,10 +230,18 @@ test('redacteur schrijft een Nederlandse vertaling; die is pas zichtbaar na goed
   assert.equal((await act(s.adminCookie, 'approve')).status, 200)
   assert.equal((await act(s.adminCookie, 'publish')).status, 200)
 
+  // De vertaling staat gepubliceerd in de database, maar buiten ZAD toont de site haar niet.
   const after = await page(chapterPage, `/boek/talkhis-jam-al-jawami/${s.chapter.slug}?lang=nl`, { slug: 'talkhis-jam-al-jawami', chapter: s.chapter.slug })
-  assert.match(after.html, /algemene/)
+  assert.ok(!after.html.includes('algemene'))
   assert.ok(!after.html.includes('alert(1)'))
   assert.match(after.html, /<html lang="nl" dir="ltr">/)
+  const pub = await conn.execute("SELECT v.body FROM content_translations t JOIN content_versions v ON v.id = t.published_version_id WHERE t.entity_type = 'chapter' AND t.entity_id = ? AND t.lang = 'nl'", [s.chapter.id])
+  assert.match(pub[0].body, /algemene/)
+  assert.ok(!pub[0].body.includes('alert(1)'))
+  // Bibliotheekkaart in NL: Arabische titel, geen label "hoofdstukken in het Nederlands".
+  const libNl = (await page(library, '/bibliotheek?lang=nl', {})).html
+  assert.match(libNl, /تلخيص شرح جمع الجوامع/)
+  assert.ok(!libNl.includes('in het Nederlands</span>'))
   // De Arabische tekst is onveranderd.
   const ar = await page(chapterPage, `/boek/talkhis-jam-al-jawami/${s.chapter.slug}`, { slug: 'talkhis-jam-al-jawami', chapter: s.chapter.slug })
   assert.match(ar.html, /<html lang="ar" dir="rtl">/)
@@ -244,11 +254,11 @@ test('zoeken met en zonder tashkeel, met paginanummer', async () => {
   assert.ok(a.data.length > 0)
   assert.equal(a.data.length, b.data.length)
   assert.ok(a.data.some((r) => r.page > 0))
+  // Nederlandse tekst buiten ZAD wordt niet getoond en dus ook niet gevonden.
   const nl = await call(conn, 'GET', '/api/search?lang=nl&q=algemene', search)
-  assert.equal(nl.data.filter((r) => r.url.includes('talkhis')).length, 1)
-  assert.match(nl.data[0].url, /lang=nl/)
+  assert.equal(nl.data.filter((r) => r.url.includes('talkhis')).length, 0)
   const lib = await page(library, '/bibliotheek?q=algemene&lang=nl', {})
-  assert.match(lib.html, /<mark>algemene<\/mark>/)
+  assert.ok(!lib.html.includes('/boek/talkhis-jam-al-jawami/' + s.chapter.slug + '?lang=nl'))
 })
 
 test('feedback: spam wordt stil genegeerd, echte melding komt binnen, rate limit werkt', async () => {
@@ -391,15 +401,17 @@ test('hadith per hoofdstuk en personenregister; biografie pas zichtbaar na publi
   assert.equal((await page(personPage, '/persoon/bestaat-niet', { slug: 'bestaat-niet' })).status, 404)
 
   const draft = await call(conn, 'POST', '/api/admin/versions', versions, { cookie: s.editorCookie,
-    body: { entity_type: 'article', entity_id: p.article_id, lang: 'nl', title: p.name_nl, body: '<p>Gecontroleerde biografie.</p>', reason: 'Gecontroleerd' } })
+    body: { entity_type: 'article', entity_id: p.article_id, lang: 'ar', title: p.name_ar, body: '<p>سيرة مراجَعة.</p>', reason: 'Gecontroleerd' } })
   assert.equal(draft.status, 200)
   const act = (cookie, a) => call(conn, 'POST', `/api/admin/versions/${draft.data.id}/${a}`, action, { cookie, params: { id: String(draft.data.id), action: a }, body: {} })
   assert.equal((await act(s.editorCookie, 'submit')).status, 200)
   assert.equal((await act(s.adminCookie, 'approve')).status, 200)
   assert.equal((await act(s.adminCookie, 'publish')).status, 200)
-  assert.match((await page(personPage, '/persoon/' + p.slug + '?lang=nl', { slug: p.slug })).html, /Gecontroleerde biografie/)
-  assert.match((await page(personsPage, '/personen?lang=nl', {})).html, /Gecontroleerde biografie/)
-  assert.ok(!(await page(personsPage, '/personen', {})).html.includes('Gecontroleerde')) // Arabisch nog niet
+  // Ook in de Nederlandse weergave de Arabische naam en biografie (geen ZAD-inhoud).
+  const nlp = (await page(personPage, '/persoon/' + p.slug + '?lang=nl', { slug: p.slug })).html
+  assert.match(nlp, /<div class="pbio" lang="ar" dir="rtl"><p>سيرة مراجَعة\.<\/p>/)
+  assert.match((await page(personsPage, '/personen?lang=nl', {})).html, /سيرة مراجَعة/)
+  assert.match((await page(personsPage, '/personen', {})).html, /سيرة مراجَعة/)
 
   // Gegevens wijzigen en een nieuwe persoon; biografieën staan niet bij de artikelen.
   assert.equal((await call(conn, 'PATCH', '/api/admin/persons/x', adminPerson, { cookie: s.adminCookie, params: { id: String(p.id) }, body: { ...p, death_hijri: 'abc' } })).status, 400)
@@ -437,7 +449,7 @@ test('بحوث علمية: onderzoek aanmaken, pas na publicatie op /buhuth', as
   assert.match(list.html, /href="\/artikel\/eerste-onderzoek\?lang=ar"/)
   assert.match(list.html, /هذا بحث في حجية القياس/)
   assert.ok(!list.html.includes('المقدمة')) // kopjes niet in het uittreksel
-  assert.match((await page(researchPage, '/buhuth?lang=nl', {})).html, /alleen in het Arabisch/)
+  assert.ok(!(await page(researchPage, '/buhuth?lang=nl', {})).html.includes('alleen in het Arabisch'))
   const one = await page(articlePage, '/artikel/eerste-onderzoek', { slug: 'eerste-onderzoek' })
   assert.match(one.html, /href="\/buhuth\?lang=ar" aria-current="page"/)
 })
