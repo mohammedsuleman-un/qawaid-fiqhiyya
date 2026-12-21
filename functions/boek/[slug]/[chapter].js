@@ -19,8 +19,8 @@ export async function onRequestGet ({ request, env, params }) {
   // ?voorbeeld ook een concept. Heeft de eenheid een hoofdstukkaart, dan toont de les de
   // gewone samenvatting met een verwijzing naar de hoofdstukpagina.
   const preview = staff && new URL(request.url).searchParams.has('voorbeeld')
-  const own = data.book.zad_level ? await loadStudy(conn, chapter.id, lang, { preview }) : null
+  const own = data.book.zad_level ? await loadStudy(conn, chapter.id, data.book.content_lang, { preview }) : null
   const study = own?.scope === 'lesson' ? own : null
-  const unitLink = !!(chapter.unit != null && (own?.scope === 'unit' || await loadUnitStudy(conn, data.chapters, chapter.unit, lang)))
+  const unitLink = !!(chapter.unit != null && (own?.scope === 'unit' || await loadUnitStudy(conn, data.chapters, chapter.unit, data.book.content_lang)))
   return page(renderBook({ ...data, chapter, lang, staff, terms, study, unitLink }), staff || preview)
 }

@@ -15,7 +15,7 @@ export async function onRequestGet ({ request, env, params }) {
   const data = await loadBook(conn, params.slug, lang, { staff, bodies: false })
   if (!data || !data.chapters.some((c) => c.unit === n)) return notFound(lang)
   const preview = staff && new URL(request.url).searchParams.has('voorbeeld')
-  const study = await loadUnitStudy(conn, data.chapters, n, lang, { preview })
+  const study = await loadUnitStudy(conn, data.chapters, n, data.book.content_lang, { preview })
   if (!study) return notFound(lang)
   const persons = await studyPersons(conn, study)
   return page(renderBook({ ...data, lang, staff, unitView: { n, study, persons } }), staff || preview)
