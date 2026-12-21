@@ -371,3 +371,5 @@ details.login>summary::after,details.login>summary::before{content:none!importan
 @media (max-width:640px){.rpaper .r-tbl{display:block;overflow-x:auto}}
 @media print{.top,.back,.r-actions,.r-toc,.tools,.fbbtn,#fbbtn{display:none!important}.rpaper{font-size:14pt}.rpaper .r-nass,.rpaper .r-qawl,.rpaper .r-box,.rpaper .r-tbl tr{break-inside:avoid}}
 :root[data-theme="dark"] .rpaper .r-tbl th{color:#0f1614}
+.rpaper .r-names{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;margin:2px 0 0;font-weight:700;color:var(--ink)}
+.rpaper .r-names span{white-space:nowrap}

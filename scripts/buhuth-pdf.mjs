@@ -18,6 +18,7 @@ export function toLibreOffice ({ title, body }) {
   h = h.replace(/<p class="r-pdf">[\s\S]*?<\/p>\n?/, '')
   head = head.replace(/<p class="r-sub">/g, `<p dir="rtl" align="center" style="font-size:14pt;margin:0 0 3pt">`)
     .replace(/<p class="r-by">/g, `<p dir="rtl" align="center" style="font-size:13pt;font-weight:bold;color:${NAVY};margin:4pt 0 0">`)
+    .replace(/<p class="r-names">([\s\S]*?)<\/p>/g, (m, inner) => `<p dir="rtl" align="center" style="font-size:13pt;font-weight:bold;margin:2pt 0 0">${[...inner.matchAll(/<span>([\s\S]*?)<\/span>/g)].map((x) => x[1]).join('&nbsp;&nbsp;·&nbsp;&nbsp;')}</p>`)
     .replace(/<p class="r-date">/g, '<p dir="rtl" align="center" style="font-size:11pt;color:#5b6965;margin:4pt 0 0">')
   h = h.replace(/<div class="r-abstract">([\s\S]*?)<\/div>/g, box('#eef3f9', '#eef3f9'))
     .replace(/<div class="r-box">([\s\S]*?)<\/div>/g, box('#eef3f9', NAVY))
