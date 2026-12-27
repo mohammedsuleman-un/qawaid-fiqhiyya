@@ -47,3 +47,18 @@ test('taal uit cookie zit in de sleutel; private en fouten worden niet bewaard',
   assert.equal(cache.m.size, 2)
   await assert.rejects(withEdgeCache({ request: req('/hadith'), next: async () => { throw new Error('db weg') }, cache }))
 })
+
+test('rommelparameters vallen uit de sleutel, HEAD volgt GET, openbare JSON wordt bewaard', async () => {
+  const { cacheKey } = await import('../lib/edge-cache.js')
+  assert.equal(cacheKey(req('/boek/x?utm_source=a&lang=nl&fbclid=z')).url, cacheKey(req('/boek/x?lang=nl')).url)
+  assert.notEqual(cacheKey(req('/bibliotheek?q=صلاة')).url, cacheKey(req('/bibliotheek')).url)
+  const cache = fakeCache()
+  let method = null
+  const head = await withEdgeCache({ request: new Request('https://zuiverebron.nl/bibliotheek', { method: 'HEAD' }), next: async (r) => { method = r.method; throw new Error('db weg') }, cache }).catch((e) => e)
+  assert.equal(method, 'GET'); assert.ok(head instanceof Error)
+  const h2 = await withEdgeCache({ request: new Request('https://zuiverebron.nl/zad', { method: 'HEAD' }), next: okPage('body'), cache })
+  assert.equal(h2.status, 200); assert.equal(await h2.text(), '')
+  const j = await withEdgeCache({ request: req('/api/categories'), next: async () => new Response('[]', { headers: { 'cache-control': 'no-store' } }), cache })
+  assert.equal(j.headers.get('x-zb-cache'), 'MISS')
+  assert.equal(cache.m.size, 2)
+})

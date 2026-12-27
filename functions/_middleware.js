@@ -23,7 +23,7 @@ export async function onRequest (context) {
   if (moved && ['GET', 'HEAD'].includes(context.request.method)) return Response.redirect(new URL(moved[0] + url.search, url).toString(), moved[1])
   try {
     const cache = typeof caches !== 'undefined' ? caches.default : null
-    return await withEdgeCache({ request: context.request, next: () => context.next(), cache, waitUntil: (p) => context.waitUntil(p) })
+    return await withEdgeCache({ request: context.request, next: (r) => context.next(r), cache, waitUntil: (p) => context.waitUntil(p) })
   } catch (err) {
     console.error(err)
     return new Response('<!DOCTYPE html><meta charset="utf-8"><title>Fout</title><p style="font-family:sans-serif;padding:24px">Er ging iets mis. Probeer het later opnieuw.</p>',
